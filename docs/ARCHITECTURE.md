@@ -8,7 +8,7 @@ Visitante
    ▼
 Vercel (sitio estático)
    │  site/
-   ├── landings de venta ──────────────► Hotmart (checkout)
+   ├── landings de venta ──────────────► Whop (checkout)
    ├── herramientas interactivas ──────► resultado + CTA
    ├── formularios de captación ───────► Google Apps Script
    │                                        │
@@ -38,7 +38,7 @@ Cada herramienta calcula su resultado en el cliente con JavaScript y dispara eve
 ### Captación y pagos
 
 - **Google Apps Script** recibe los formularios, guarda leads en Sheets y envía la secuencia de emails.
-- **Hotmart** procesa el pago y redirige a las páginas de gracias, donde se registra la conversión.
+- **Whop** procesa el pago y redirige a las páginas de gracias, donde se registra la conversión.
 - Los endpoints públicos viven en el HTML del formulario. Las credenciales y tokens viven fuera del repositorio.
 
 ### Seguridad

@@ -20,6 +20,13 @@ desktop.ini
 test-results/
 playwright-report/
 
+# Fuente intermedia de los PDFs (se regenera con npm run pdf)
+docs/pdf-src/
+
+# Fuente intermedia de las portadas (se regenera con npm run covers)
+docs/cover-src/
+
 # Temporales
 __pycache__/
 *.pyc
+.aider*

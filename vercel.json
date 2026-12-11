@@ -28,6 +28,8 @@
     { "source": "/pack-starter", "destination": "/landings/LANDING-PACK-STARTER.html" },
     { "source": "/5-areas", "destination": "/landings/LANDING-5-AREAS.html" },
     { "source": "/diagnostico", "destination": "/landings/FORMULARIO-DIAGNOSTICO-GCD.html" },
+    { "source": "/factor-limitante", "destination": "/landings/DIAGNOSTICO-FACTOR-LIMITANTE.html" },
+    { "source": "/diagnostico-factor", "destination": "/landings/DIAGNOSTICO-FACTOR-LIMITANTE.html" },
     { "source": "/diagnostico.pdf", "destination": "/assets/DIAGNOSTICO-GCD-LINK.pdf" },
     { "source": "/WEBINAR-5-AREAS.html", "destination": "/landings/WEBINAR-5-AREAS.html" },
     { "source": "/PLAN-15-MIN-DIA.html", "destination": "/landings/PLAN-15-MIN-DIA.html" },
@@ -43,6 +45,10 @@
     { "source": "/GRACIAS-COMPRA.html", "destination": "/landings/GRACIAS-COMPRA.html" },
     { "source": "/GRACIAS-CALCULADORA.html", "destination": "/landings/GRACIAS-CALCULADORA.html" },
     { "source": "/GRACIAS-5AREAS.html", "destination": "/landings/GRACIAS-5AREAS.html" },
+    { "source": "/GRACIAS-SESION.html", "destination": "/landings/GRACIAS-SESION.html" },
+    { "source": "/GRACIAS-PROGRAMA.html", "destination": "/landings/GRACIAS-PROGRAMA.html" },
+    { "source": "/GRACIAS-FACTOR.html", "destination": "/landings/GRACIAS-FACTOR.html" },
+    { "source": "/GRACIAS-MENTORIA.html", "destination": "/landings/GRACIAS-MENTORIA.html" },
     { "source": "/FORMULARIO-DIAGNOSTICO-GCD.html", "destination": "/landings/FORMULARIO-DIAGNOSTICO-GCD.html" },
     { "source": "/DIAGNOSTICO-5-AREAS.html", "destination": "/landings/DIAGNOSTICO-5-AREAS.html" },
     { "source": "/CALCULADORA-PERDIDA-DESORDEN.html", "destination": "/landings/CALCULADORA-PERDIDA-DESORDEN.html" },
@@ -53,6 +59,10 @@
     { "source": "/alaya", "destination": "/alaya/LANDING-CENTRAL-ESCALAMIENTO.html" },
     { "source": "/escalamiento-consciente", "destination": "/alaya/LANDING-CENTRAL-ESCALAMIENTO.html" },
     { "source": "/webinar-alaya", "destination": "/alaya/WEBINAR-ALAYA.html" },
-    { "source": "/webinar", "destination": "/alaya/WEBINAR-ALAYA.html" }
+    { "source": "/webinar", "destination": "/alaya/WEBINAR-ALAYA.html" },
+    { "source": "/webinar-sistema", "destination": "/landings/WEBINAR-SISTEMA-CLIENTES.html" },
+    { "source": "/formulario-previo", "destination": "/landings/FORMULARIO-PREVIO-WEBINAR-SISTEMA.html" },
+    { "source": "/WEBINAR-SISTEMA-CLIENTES.html", "destination": "/landings/WEBINAR-SISTEMA-CLIENTES.html" },
+    { "source": "/FORMULARIO-PREVIO-WEBINAR-SISTEMA.html", "destination": "/landings/FORMULARIO-PREVIO-WEBINAR-SISTEMA.html" }
   ]
 }

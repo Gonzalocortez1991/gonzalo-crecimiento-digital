@@ -210,7 +210,7 @@ fbq('track', 'PageView');
     <p style="font-size:12px;color:var(--text-dim);margin-bottom:16px;">
       Link de compra en la descripción y en el chat
     </p>
-    <a class="btn" href="#" onclick="event.preventDefault();goCheckout('las-5-areas',19,'Las 5 Áreas - Webinar');">Comprar Las 5 Áreas ($19) →</a>
+    <a class="btn" href="https://whop.com/sistema-gcd-digital-growth/las-5-areas-sistema-digital-completo/" target="_blank" rel="noopener" onclick="fbq('track', 'InitiateCheckout', {value:14, currency:'USD', content_name:'Las 5 Áreas - Webinar', content_category:'infoproducto'});">Comprar Las 5 Áreas ($14) →</a>
   </div>
 
   <!-- ===== STATE: POST-LIVE ===== -->
@@ -225,7 +225,7 @@ fbq('track', 'PageView');
 
     <div class="offer-box">
       <p style="font-size:11px;color:var(--neon);font-family:var(--font-mono);letter-spacing:0.2em;margin-bottom:8px;">OFERTA DE LANZAMIENTO</p>
-      <div class="offer-price"><span class="currency">$</span>19</div>
+      <div class="offer-price"><span class="currency">$</span>14</div>
       <p class="offer-note">USD · Pago único · Acceso vitalicio · 7 días de garantía</p>
 
       <div class="bonus-grid">
@@ -248,9 +248,9 @@ fbq('track', 'PageView');
 
       <div style="margin-top:16px;">
         <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-bottom:8px;">
-          Valor total: <span style="text-decoration:line-through;">$68</span> · Hoy: <span style="color:var(--neon);font-weight:700;">$19</span>
+          Valor total: <span style="text-decoration:line-through;">$68</span> · Hoy: <span style="color:var(--neon);font-weight:700;">$14</span>
         </div>
-        <a class="btn" href="#" onclick="event.preventDefault();goCheckout('las-5-areas',19,'Las 5 Áreas - Replay');">Comprar ahora →</a>
+        <a class="btn" href="https://whop.com/sistema-gcd-digital-growth/las-5-areas-sistema-digital-completo/" target="_blank" rel="noopener" onclick="fbq('track', 'InitiateCheckout', {value:14, currency:'USD', content_name:'Las 5 Áreas - Replay', content_category:'infoproducto'});">Comprar ahora →</a>
       </div>
     </div>
 
@@ -281,22 +281,7 @@ fbq('track', 'PageView');
     liveVideoId: '',
     // Video ID del replay (se completa después del vivo)
     replayVideoId: '',
-
-    // GAS Auto-Delivery
-    gasUrl: 'https://script.google.com/macros/s/AKfycby_zHonl6FSf-h_hGlrLXkCcvgi965NDqe_bJBHfJGSyAU7RKxX0q2KRk8g8DpCn3RA/exec',
   };
-
-  function goCheckout(productId, price, productName) {
-    fbq('track', 'InitiateCheckout', {value:price, currency:'USD', content_name:productName, content_category:'infoproducto'});
-    var f = document.createElement('form');
-    f.method = 'POST';
-    f.action = CONFIG.gasUrl;
-    f.target = '_blank';
-    var i1 = document.createElement('input'); i1.name = 'createCheckout'; i1.value = 'true'; f.appendChild(i1);
-    var i2 = document.createElement('input'); i2.name = 'product'; i2.value = productId; f.appendChild(i2);
-    document.body.appendChild(f);
-    f.submit();
-  }
 
   // ═══════════════════════════════════════════════════════════════
   // LÓGICA

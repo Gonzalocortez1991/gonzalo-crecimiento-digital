@@ -466,17 +466,11 @@ input[type="range"]::-webkit-slider-thumb {
       <div class="order-steps" id="orderSteps"></div>
 
       <div class="form-box" id="checkoutBox">
-        <h3>Conseguí el roadmap completo por $5</h3>
+        <h3>Conseguí el roadmap completo por $4</h3>
         <p>Incluye la comparación detallada, el orden exacto de las 5 áreas y los recursos para arrancar sin perder más plata.</p>
-        <form id="checkoutForm" method="POST" target="_blank" onsubmit="checkoutCalc('calculadora-perdida', event)">
-          <input type="hidden" name="createCheckout" value="true">
-          <input type="hidden" name="product" value="calculadora-perdida">
-          <input type="text" name="name" placeholder="Tu nombre" required style="width:100%;padding:14px 16px;background:var(--dark3);border:1px solid rgba(255,255,255,0.06);font-family:var(--font);font-size:14px;color:var(--text);outline:none;">
-          <input type="email" name="email" placeholder="Tu mejor email" required style="width:100%;padding:14px 16px;background:var(--dark3);border:1px solid rgba(255,255,255,0.06);font-family:var(--font);font-size:14px;color:var(--text);outline:none;">
-          <button type="submit" class="btn btn-sm">Comprar ahora → $5</button>
-        </form>
+        <a href="https://whop.com/sistema-gcd-digital-growth/calculadora-de-perdida-por-desorden/" target="_blank" rel="noopener" class="btn btn-sm" style="display:block;text-align:center;text-decoration:none;" onclick="fbq('track', 'InitiateCheckout', {value:4, currency:'USD', content_name:'Calculadora Pérdida', content_category:'tool'});">Comprar ahora → $4</a>
         <div style="margin-top:14px;font-size:12px;color:var(--text-muted);">
-          ⏳ ¿No tenés $5 ahora? <a href="#" onclick="showCalcFreeForm();return false;" style="color:var(--neon);">Dejá tu email y recibí un resumen gratis</a>
+          ⏳ ¿No tenés $4 ahora? <a href="#" onclick="showCalcFreeForm();return false;" style="color:var(--neon);">Dejá tu email y recibí un resumen gratis</a>
         </div>
       </div>
 
@@ -504,7 +498,6 @@ input[type="range"]::-webkit-slider-thumb {
 
 <script>
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbyUBUepqHYtzGRyda1AJGuC38sqxs215YZaViDsxyPiMNhjmCg5OZFWqKt-KXDTwBSWBQ/exec';
-const MP_GAS_URL = 'https://script.google.com/macros/s/AKfycbyxcn1-PWFdKcq5e9TWFljD47XkJ6dVCnLxt4bCb7LO0e8umzXp2MwFpjhhp0NoBGrZ/exec';
 
 const ITEMS = [
   { id:'crypto', label:'Crypto trading / NFTs', icon:'₿' },
@@ -591,7 +584,7 @@ function renderStep() {
       <div style="font-size:14px;color:var(--text-dim);line-height:1.7;">
         <p>Probaste <strong style="color:var(--neon);">${countLabel}</strong> sin un orden claro.</p>
         <p>Perdiste aproximadamente <strong style="color:var(--danger);">$${lossAmount.toLocaleString()}</strong>.</p>
-        <p style="margin-top:16px;">Con el orden correcto, el sistema completo cuesta <strong style="color:var(--neon);">$5</strong>.</p>
+        <p style="margin-top:16px;">Con el orden correcto, el sistema completo cuesta <strong style="color:var(--neon);">$4</strong>.</p>
       </div>
       <div class="nav-row">
         <button class="btn btn-outline btn-sm" onclick="prevStep()">← Anterior</button>
@@ -682,11 +675,6 @@ function showResults() {
   });
 
   showScreen('screenResult');
-}
-
-function checkoutCalc(productId, e) {
-  document.getElementById('checkoutForm').action = MP_GAS_URL;
-  fbq('track', 'InitiateCheckout', {value:5, currency:'USD', content_name:'Calculadora Pérdida', content_category:'tool'});
 }
 
 function showCalcFreeForm() {

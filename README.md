@@ -13,7 +13,7 @@ Sitio estático y sistema de captación para productos digitales: landings de ve
 
 ## Qué incluye
 
-- **Landings de venta** para Pack Starter ($5), Las 5 Áreas ($19) y tres herramientas por avatar.
+- **Landings de venta** para Pack Starter ($4), Las 5 Áreas ($14) y tres herramientas por avatar.
 - **Herramientas interactivas** con lógica en JavaScript: diagnóstico de 5 áreas, calculadora de pérdida y plan de 15 minutos.
 - **Embudo completo**: formulario de captación, páginas de gracias, eventos de Meta Pixel y GA4.
 - **Programa Alaya**: landings, webinar y página central de Escalamiento Consciente.
@@ -27,7 +27,7 @@ Sitio estático y sistema de captación para productos digitales: landings de ve
 | Sitio | HTML, CSS y JavaScript sin build |
 | Hosting | Vercel (`site/` como output) |
 | Captación | Google Apps Script + Google Sheets |
-| Pagos | Hotmart |
+| Pagos | Whop |
 | Tracking | Meta Pixel + Google Analytics 4 |
 | Automatización | Playwright (capturas y render de piezas) |
 

@@ -35,11 +35,11 @@ npm run screenshots
 1. Verificar que los enlaces locales no estén rotos.
 2. Revisar la home y las landings principales en desktop y mobile.
 3. Confirmar que los eventos de Meta Pixel y GA4 siguen disparando.
-4. Probar un checkout de Hotmart y la página de gracias correspondiente.
+4. Probar un checkout de Whop y la página de gracias correspondiente.
 
 ## Variables y secretos
 
-Este repositorio no contiene credenciales. Los tokens de Meta, Google y Hotmart se configuran en:
+Este repositorio no contiene credenciales. Los tokens de Meta, Google y Whop se configuran en:
 
 - Variables de entorno locales (`.env`, ignorado por Git).
 - Panel de Vercel, si alguna función los necesita.

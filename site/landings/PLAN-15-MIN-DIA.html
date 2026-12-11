@@ -391,17 +391,11 @@ body {
       </div>
 
       <div class="form-box" id="checkoutBox">
-        <h3>Conseguí el plan completo por $5</h3>
+        <h3>Conseguí el plan completo por $4</h3>
         <p>Incluye las 12 semanas con tareas día por día, la guía de herramientas y el seguimiento paso a paso.</p>
-        <form id="checkoutForm" method="POST" target="_blank" onsubmit="checkoutPlan('plan-15-min', event)">
-          <input type="hidden" name="createCheckout" value="true">
-          <input type="hidden" name="product" value="plan-15-min">
-          <input type="text" name="name" placeholder="Tu nombre" required style="width:100%;padding:14px 16px;background:var(--dark3);border:1px solid rgba(255,255,255,0.06);font-family:var(--font);font-size:14px;color:var(--text);outline:none;">
-          <input type="email" name="email" placeholder="Tu mejor email" required style="width:100%;padding:14px 16px;background:var(--dark3);border:1px solid rgba(255,255,255,0.06);font-family:var(--font);font-size:14px;color:var(--text);outline:none;">
-          <button type="submit" class="btn btn-sm">Comprar ahora → $5</button>
-        </form>
+        <a href="https://whop.com/sistema-gcd-digital-growth/plan-15-minutos-al-dia/" target="_blank" rel="noopener" class="btn btn-sm" style="display:block;text-align:center;text-decoration:none;" onclick="fbq('track', 'InitiateCheckout', {value:4, currency:'USD', content_name:'Plan 15 Minutos', content_category:'tool'});">Comprar ahora → $4</a>
         <div style="margin-top:14px;font-size:12px;color:var(--text-muted);">
-          ⏳ ¿No tenés $5 ahora? <a href="#" onclick="showPlanFreeForm();return false;" style="color:var(--neon);">Dejá tu email y recibí una semana de muestra gratis</a>
+          ⏳ ¿No tenés $4 ahora? <a href="#" onclick="showPlanFreeForm();return false;" style="color:var(--neon);">Dejá tu email y recibí una semana de muestra gratis</a>
         </div>
       </div>
 
@@ -429,7 +423,6 @@ body {
 
 <script>
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbyUBUepqHYtzGRyda1AJGuC38sqxs215YZaViDsxyPiMNhjmCg5OZFWqKt-KXDTwBSWBQ/exec';
-const MP_GAS_URL = 'https://script.google.com/macros/s/AKfycbyxcn1-PWFdKcq5e9TWFljD47XkJ6dVCnLxt4bCb7LO0e8umzXp2MwFpjhhp0NoBGrZ/exec';
 
 const MONTHS = [
   {
@@ -530,11 +523,6 @@ function showResults() {
   document.getElementById('progressFill').style.width = '100%';
   document.getElementById('stepLabel').textContent = '✅ Completado';
   showScreen('screenResult');
-}
-
-function checkoutPlan(productId, e) {
-  document.getElementById('checkoutForm').action = MP_GAS_URL;
-  fbq('track', 'InitiateCheckout', {value:5, currency:'USD', content_name:'Plan 15 Min', content_category:'tool'});
 }
 
 function showPlanFreeForm() {

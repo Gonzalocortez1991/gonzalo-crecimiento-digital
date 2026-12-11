@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico de Factor Limitante — GCD</title>
+<meta name="description" content="60 a 90 minutos para encontrar la única cosa que está frenando tu negocio. Salís con el factor limitante identificado y un plan de 30 días.">
+<link rel="canonical" href="https://landing-gcd.vercel.app/factor-limitante">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diagnóstico de Factor Limitante — GCD">
+<meta property="og:description" content="No te falta información. Te falta saber qué te está frenando. 60–90 minutos, un plan concreto.">
+<meta property="og:url" content="https://landing-gcd.vercel.app/factor-limitante">
+<meta property="og:image" content="https://landing-gcd.vercel.app/alaya/hero-alaya-gcd.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne+Mono&display=swap" rel="stylesheet">
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '925391107193038');
+fbq('track', 'PageView');
+</script>
+
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2N5KRY06B3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2N5KRY06B3');</script>
+
+<style>
+  :root {
+    --neon: #A6FF00;
+    --neon-dim: rgba(166,255,0,0.45);
+    --neon-glow: rgba(166,255,0,0.10);
+    --dark: #0a0a0a;
+    --dark2: #111;
+    --dark3: #171717;
+    --dark4: #262626;
+    --text: #e6e6e6;
+    --text-dim: #9a9a9a;
+    --text-muted: #5f5f5f;
+    --font-body: 'Space Grotesk', sans-serif;
+    --font-mono: 'Syne Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body); background: var(--dark); color: var(--text);
+    line-height: 1.65; font-weight: 300; font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::after {
+    content: ''; position: fixed; inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.035) 0px, rgba(0,0,0,0.035) 1px, transparent 1px, transparent 3px);
+    pointer-events: none; z-index: 9999;
+  }
+  a { color: var(--neon); text-decoration: none; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+
+  .hud { border-bottom: 1px solid var(--dark4); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; color: var(--text-muted); text-transform: uppercase; }
+  .hud .wrap { display: flex; justify-content: space-between; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+  .hud .dot { color: var(--neon); }
+
+  .hero { padding: 56px 0 40px; text-align: center; }
+  .badge {
+    display: inline-block; border: 1px solid var(--neon); color: var(--neon);
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.25em;
+    padding: 6px 16px; margin-bottom: 22px;
+  }
+  h1 { font-size: clamp(28px, 6vw, 44px); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
+  h1 span { color: var(--neon); }
+  .sub { color: var(--text-dim); font-size: 15px; max-width: 580px; margin: 0 auto 24px; }
+  .meta-line { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 26px; }
+  .meta-line strong { color: var(--neon); font-weight: 400; }
+
+  .btn {
+    display: inline-block; padding: 15px 30px; background: var(--neon); color: var(--dark);
+    font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; border: none; cursor: pointer;
+  }
+  .btn:hover { background: #b8ff2a; }
+  .btn-ghost { background: transparent; border: 1px solid var(--neon); color: var(--neon); }
+  .btn-ghost:hover { background: var(--neon-glow); }
+  .micro { font-size: 11px; color: var(--text-muted); margin-top: 12px; }
+
+  section { padding: 44px 0; border-top: 1px solid var(--dark4); }
+  .section-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 14px; }
+  h2 { font-size: clamp(22px, 4vw, 30px); font-weight: 600; line-height: 1.2; margin-bottom: 14px; letter-spacing: -0.01em; }
+  h2 span { color: var(--neon); }
+  .lead { color: var(--text-dim); margin-bottom: 22px; max-width: 620px; }
+  p { margin-bottom: 12px; }
+  strong { font-weight: 500; color: var(--text); }
+
+  .quote {
+    border-left: 2px solid var(--neon); padding: 6px 0 6px 18px;
+    font-size: 17px; line-height: 1.5; color: var(--text); margin: 18px 0;
+  }
+
+  .steps { counter-reset: step; }
+  .step { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--dark3); }
+  .step:last-child { border-bottom: none; }
+  .step-n {
+    font-family: var(--font-mono); font-size: 13px; color: var(--neon);
+    border: 1px solid var(--dark4); width: 38px; height: 38px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .step p { font-size: 13px; color: var(--text-dim); margin: 0; }
+
+  .list { list-style: none; }
+  .list li { padding: 11px 0 11px 26px; position: relative; border-bottom: 1px solid var(--dark3); font-size: 14px; color: var(--text-dim); }
+  .list li:last-child { border-bottom: none; }
+  .list li::before { content: '›'; position: absolute; left: 0; color: var(--neon); }
+  .list li strong { color: var(--text); font-weight: 500; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .box { background: var(--dark2); border: 1px solid var(--dark4); padding: 20px; }
+  .box.yes { border-color: var(--neon-dim); }
+  .box h3 { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 12px; color: var(--neon); }
+  .box.no h3 { color: var(--text-muted); }
+  .box ul { list-style: none; font-size: 13px; color: var(--text-dim); }
+  .box li { padding: 5px 0 5px 18px; position: relative; }
+  .box.yes li::before { content: '+'; position: absolute; left: 0; color: var(--neon); }
+  .box.no li::before { content: '−'; position: absolute; left: 0; color: var(--text-muted); }
+
+  .proof { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 8px; }
+  .proof .item { background: var(--dark2); border: 1px solid var(--dark4); padding: 16px 12px; text-align: center; }
+  .proof .num { font-family: var(--font-mono); font-size: 22px; color: var(--neon); line-height: 1.2; }
+  .proof .cap { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+
+  .price-box {
+    background: var(--dark2); border: 1px solid var(--neon-dim);
+    padding: 30px 26px; text-align: center;
+  }
+  .price { font-family: var(--font-mono); font-size: 54px; color: var(--neon); line-height: 1; }
+  .price .cur { font-size: 24px; }
+  .price-note { font-size: 12px; color: var(--text-dim); margin: 10px 0 20px; }
+
+  details { border-bottom: 1px solid var(--dark3); padding: 14px 0; }
+  details summary { cursor: pointer; font-weight: 500; font-size: 14px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: '+'; color: var(--neon); font-family: var(--font-mono); }
+  details[open] summary::after { content: '−'; }
+  details p { color: var(--text-dim); font-size: 13px; margin-top: 10px; }
+
+  .final { text-align: center; padding: 54px 0; }
+  .footer { padding: 30px 0 44px; border-top: 1px solid var(--dark4); }
+  .footer p { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); letter-spacing: 0.1em; }
+  .footer a { color: var(--text-dim); }
+
+  @media (max-width: 600px) {
+    .two-col, .proof { grid-template-columns: 1fr; }
+    .hero { padding: 36px 0 28px; }
+    .price { font-size: 46px; }
+    .hud .wrap span:last-child { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hud">
+  <div class="wrap">
+    <span><span class="dot">▮</span> GCD · Sistema v1.0</span>
+    <span>Diagnóstico 1 a 1 · Factor limitante</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">// DIAGNÓSTICO 1 A 1</div>
+    <h1>Tu negocio no tiene un problema de esfuerzo. Tiene un <span>factor limitante</span>.</h1>
+    <p class="sub">
+      60 a 90 minutos para encontrar la única cosa que está frenando todo lo demás.
+      Salís con el diagnóstico, la prioridad y un plan de 30 días escrito.
+    </p>
+    <p class="meta-line"><strong>Online</strong> · 60–90 min · USD 90 · Cupos limitados</p>
+    <a class="btn" href="#reservar" onclick="track('view-offer')">Reservar mi diagnóstico →</a>
+    <p class="micro">Si no encontrás tu factor limitante, te devuelvo el 100 %.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">// El problema</div>
+    <h2>Hacés todo. Y nada <span>mueve la aguja</span>.</h2>
+    <p class="lead">
+      Publicás, mandás mensajes, probás herramientas nuevas, ajustás el precio.
+      Trabajás más que antes. Y el resultado no cambia.
+    </p>
+    <p>
+      Casi nunca es falta de información. Es que estás empujando cinco cosas a la vez
+      y ninguna es la que traba el resto. Un negocio no se frena por diez problemas:
+      se frena por uno que hace que los otros diez no importen.
+    </p>
+    <p class="quote">
+      El día que identificás el factor limitante, dejás de trabajar más y empezás a trabajar en lo que sí mueve.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">// Qué es y qué no es</div>
+    <h2>Una hora de <span>diagnóstico</span>, no de consejos</h2>
+    <div class="two-col" style="margin-top:6px;">
+      <div class="box yes">
+        <h3>Esto es</h3>
+        <ul>
+          <li>Una sesión 1 a 1, en vivo, con tu negocio en pantalla</li>
+          <li>Preguntas incómodas y honestas</li>
+          <li>Un factor limitante identificado y priorizado</li>
+          <li>Un plan de 30 días concreto</li>
+          <li>La grabación y el resumen escrito</li>
+        </ul>
+      </div>
+      <div class="box no">
+        <h3>Esto no es</h3>
+        <ul>
+          <li>Un curso ni un PDF que se acumula</li>
+          <li>Una charla motivacional</li>
+          <li>Una auditoría de 40 páginas que no vas a leer</li>
+          <li>Una hora de "todo está bien"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">// Cómo funciona</div>
+    <h2>Cuatro pasos, <span>sin vueltas</span></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">01</div>
+        <div>
+          <h3>Formulario previo (10 min)</h3>
+          <p>Me contás qué vendés, a quién, cuánto facturás y qué probaste. Llego a la sesión con el contexto leído, no improvisando.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <div>
+          <h3>Sesión en vivo (60–90 min)</h3>
+          <p>Recorremos las cinco áreas del negocio: atracción, oferta, IA, finanzas y operación. Buscamos el cuello de botella real, no el que duele más.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <div>
+          <h3>Mapa de prioridades</h3>
+          <p>Salís con el orden exacto: qué atacar primero, qué dejar para después y qué directamente no vale la pena ahora.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">04</div>
+        <div>
+          <h3>Plan de 30 días</h3>
+          <p>Un documento de una página con las acciones de las próximas cuatro semanas. Sin teoría: cosas que podés empezar mañana.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">// Qué te llevás</div>
+    <h2>Al terminar, tenés <span>esto</span></h2>
+    <ul class="list">
+      <li><strong>Tu factor limitante con nombre y apellido.</strong> No "me falta marketing", sino exactamente qué está trabando la venta.</li>
+      <li><strong>El mapa de las cinco áreas.</strong> Dónde estás fuerte, dónde estás flojo y cuál es la que hoy no importa.</li>
+      <li><strong>Un plan de 30 días de una página.</strong> Tres o cuatro acciones, en orden, con responsables y fechas.</li>
+      <li><strong>La grabación completa.</strong> Para volver a escucharla cuando se te olvide por qué tomaste una decisión.</li>
+      <li><strong>Los números de partida.</strong> Qué medir para saber si el plan funcionó o no.</li>
+      <li><strong>Siete días de preguntas por WhatsApp.</strong> Si te trabás ejecutando, me escribís.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">// Por qué escucharme</div>
+    <h2>Diagnostiqué esto <span>en mi negocio y en el de otros</span></h2>
+    <p class="lead">No te vendo un método que leí. Es el que uso para decidir qué hacer cada semana.</p>
+    <div class="proof">
+      <div class="item"><div class="num">$200 → $600</div><div class="cap">pauta → retorno en 30 días</div></div>
+      <div class="item"><div class="num">30 / día</div><div class="cap">cuentas prospectadas por sistema</div></div>
+      <div class="item"><div class="num">0 → lead</div><div class="cap">en 21 días con proceso</div></div>
+    </div>
+    <p class="micro" style="text-align:left;margin-top:14px;">Resultados propios y de clientes. No son garantía: dependen de tu ejecución y de tu punto de partida.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">// Para quién es</div>
+    <h2>Funciona si <span>ya vendés algo</span></h2>
+    <div class="two-col">
+      <div class="box yes">
+        <h3>Sí</h3>
+        <ul>
+          <li>Tenés un producto o servicio con al menos algunas ventas</li>
+          <li>Facturás, pero estás atascado en el mismo número</li>
+          <li>Dependés de tu tiempo y no sabés qué soltar primero</li>
+          <li>Probaste varias cosas y ninguna funcionó del todo</li>
+          <li>Podés sostener 60–90 minutos sin interrupciones</li>
+        </ul>
+      </div>
+      <div class="box no">
+        <h3>No</h3>
+        <ul>
+          <li>Todavía no vendiste nada nunca</li>
+          <li>Buscás que alguien te diga que tu idea es buena</li>
+          <li>Querés un plan sin ejecutarlo</li>
+          <li>Esperás resultados sin cambiar nada</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reservar">
+  <div class="wrap">
+    <div class="price-box">
+      <div class="section-label" style="margin-bottom:12px;">// Diagnóstico de Factor Limitante</div>
+      <div class="price"><span class="cur">$</span>90 <span class="cur">USD</span></div>
+      <p class="price-note">Pago único · Sesión de 60–90 min · Plan de 30 días incluido</p>
+      <a class="btn" href="https://whop.com/sistema-gcd-digital-growth/diagnostico-de-factor-limitante/" target="_blank" rel="noopener">Comprar y reservar →</a>
+      <p class="micro" style="margin-top:10px;"><a href="https://wa.me/5491161677122" target="_blank" rel="noopener">¿Tenés dudas? Escribime por WhatsApp</a></p>
+      <p class="micro">Trabajo con 4 diagnósticos por semana para poder hacerlos bien.<br>Si no encontrás tu factor limitante, te devuelvo el 100 %.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">// Preguntas</div>
+    <h2>Lo que <span>siempre me preguntan</span></h2>
+    <details>
+      <summary>¿En qué se diferencia de una sesión de $24?</summary>
+      <p>La sesión de $24 es una hora de consulta general. El diagnóstico es un proceso: formulario previo, sesión de 60–90 minutos, mapa de prioridades y plan de 30 días escrito. No salís con ideas: salís con una decisión.</p>
+    </details>
+    <details>
+      <summary>¿Qué pasa si no tengo claro mi problema?</summary>
+      <p>Ese es exactamente el punto. No necesitás llegar con el diagnóstico hecho: llegás con los síntomas. El trabajo es encontrar la causa.</p>
+    </details>
+    <details>
+      <summary>¿Sirve para mi rubro?</summary>
+      <p>Sí, siempre que vendas algo a alguien. El rubro cambia el tema; la estructura del negocio es la misma. Ya lo apliqué en diseño, servicios y productos digitales.</p>
+    </details>
+    <details>
+      <summary>¿Cómo se paga?</summary>
+      <p>Pagás online, con tarjeta o el medio que prefieras. Apenas se confirma, te envío el formulario previo y coordinamos día y hora.</p>
+    </details>
+    <details>
+      <summary>¿Y si después quiero implementar con vos?</summary>
+      <p>El diagnóstico no incluye implementación. Si al terminar querés que lo hagamos juntos, te propongo el formato y el precio según lo que necesites. Sin obligación.</p>
+    </details>
+    <details>
+      <summary>¿Qué pasa si tengo que reprogramar?</summary>
+      <p>Avisando con 24 horas de anticipación se reprograma sin costo. Después de eso, se considera la sesión tomada.</p>
+    </details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="section-label" style="text-align:center;">// Próximo paso</div>
+    <h2>No necesitás más información.<br>Necesitás <span>saber qué te frena</span>.</h2>
+    <p class="lead" style="margin:0 auto 24px;">Un diagnóstico. Una prioridad. Un plan de 30 días. Después decidís.</p>
+    <a class="btn" href="https://whop.com/sistema-gcd-digital-growth/diagnostico-de-factor-limitante/" target="_blank" rel="noopener">Reservar mi diagnóstico →</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>GONZALO CRECIMIENTO DIGITAL · SISTEMA v1.0</p>
+    <p style="margin-top:6px;">
+      <a href="/privacidad">Privacidad</a> ·
+      <a href="https://wa.me/5491161677122" target="_blank" rel="noopener">WhatsApp</a> ·
+      <a href="https://www.instagram.com/gonzalo.crecimientodigital/" target="_blank" rel="noopener">Instagram</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var CONFIG = {
+    whatsapp: '5491161677122',
+    precio: 90,
+    moneda: 'USD',
+    texto: 'Quiero el Diagnóstico de Factor Limitante (USD 90)'
+  };
+
+  window.track = function (accion) {
+    if (typeof fbq === 'function') {
+      fbq('trackCustom', 'DiagnosticoInteres', { accion: accion, value: CONFIG.precio, currency: CONFIG.moneda });
+    }
+    if (typeof gtag === 'function') {
+      gtag('event', 'diagnostico_interes', { accion: accion, valor: CONFIG.precio });
+    }
+  };
+
+  document.querySelectorAll('a[href="#reservar"]').forEach(function (a) {
+    a.addEventListener('click', function () { window.track('cta-hero'); });
+  });
+})();
+</script>
+
+</body>
+</html>
