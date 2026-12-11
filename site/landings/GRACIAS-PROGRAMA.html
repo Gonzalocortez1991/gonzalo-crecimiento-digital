@@ -129,8 +129,22 @@ gtag('js',new Date());gtag('config','G-2N5KRY06B3');
   </div>
 </div>
 <script>
-fbq('track', 'Purchase', {value:40, currency:'USD', content_name:'Programa 2 Sesiones', content_category:'servicio', content_ids:['programa-2-sesiones'], content_type:'product'});
-gtag('event', 'purchase', {transaction_id:'programa-2-sesiones-' + Date.now(), value:40, currency:'USD', items:[{id:'programa-2-sesiones', name:'Programa 2 Sesiones', price:40, quantity:1}]});
+(function () {
+  // Evita contar dos veces si la página se recarga o se vuelve a abrir en la misma sesión.
+  var key = 'gcd-purchase-programa-2-sesiones';
+  var fired;
+  try { fired = sessionStorage.getItem(key); } catch (e) {}
+  if (fired) return;
+  try { sessionStorage.setItem(key, '1'); } catch (e) {}
+
+  // Si Whop devuelve un número de orden en el redirect, lo usamos como ID de transacción.
+  var params = new URLSearchParams(window.location.search);
+  var order = params.get('oid') || params.get('order_id') || params.get('transaction_id') || params.get('whop_order_id') || params.get('id') || '';
+  var tx = order || 'programa-2-sesiones-' + Date.now();
+
+  fbq('track', 'Purchase', {value:40, currency:'USD', content_name:'Programa 2 Sesiones', content_category:'servicio', content_ids:['programa-2-sesiones'], content_type:'product'}, {eventID:tx});
+  gtag('event', 'purchase', {transaction_id:tx, value:40, currency:'USD', items:[{id:'programa-2-sesiones', name:'Programa 2 Sesiones', price:40, quantity:1}]});
+})();
 </script>
 </body>
 </html>

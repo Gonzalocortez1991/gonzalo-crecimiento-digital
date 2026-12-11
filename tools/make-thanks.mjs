@@ -138,8 +138,22 @@ gtag('js',new Date());gtag('config','G-2N5KRY06B3');
   </div>
 </div>
 <script>
-fbq('track', 'Purchase', {value:${valor}, currency:'USD', content_name:'${nombre}', content_category:'${ids[1]}', content_ids:['${ids[0]}'], content_type:'product'});
-gtag('event', 'purchase', {transaction_id:'${ids[0]}-' + Date.now(), value:${valor}, currency:'USD', items:[{id:'${ids[0]}', name:'${nombre}', price:${valor}, quantity:1}]});
+(function () {
+  // Evita contar dos veces si la página se recarga o se vuelve a abrir en la misma sesión.
+  var key = 'gcd-purchase-${ids[0]}';
+  var fired;
+  try { fired = sessionStorage.getItem(key); } catch (e) {}
+  if (fired) return;
+  try { sessionStorage.setItem(key, '1'); } catch (e) {}
+
+  // Si Whop devuelve un número de orden en el redirect, lo usamos como ID de transacción.
+  var params = new URLSearchParams(window.location.search);
+  var order = params.get('oid') || params.get('order_id') || params.get('transaction_id') || params.get('whop_order_id') || params.get('id') || '';
+  var tx = order || '${ids[0]}-' + Date.now();
+
+  fbq('track', 'Purchase', {value:${valor}, currency:'USD', content_name:'${nombre}', content_category:'${ids[1]}', content_ids:['${ids[0]}'], content_type:'product'}, {eventID:tx});
+  gtag('event', 'purchase', {transaction_id:tx, value:${valor}, currency:'USD', items:[{id:'${ids[0]}', name:'${nombre}', price:${valor}, quantity:1}]});
+})();
 </script>
 </body>
 </html>
