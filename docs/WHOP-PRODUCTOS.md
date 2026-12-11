@@ -37,8 +37,8 @@ Estos son los 9 links de venta. Se usan en el sitio y son los mismos que se comp
 
 ### Dónde está cada link en el sitio
 
-- **Home** (`site/index.html`): CTA de servicios (Sesión Base, Programa, Diagnóstico) y bloque del Pack Starter.
-- **Landing de marca** (`site/LANDING-GCD.html`): ofertas de Pack Starter, Las 5 Áreas y Diagnóstico.
+- **Home** (`site/index.html`): los 4 CTA de servicios y el bloque del Pack Starter.
+- **Landing de marca** (`site/LANDING-GCD.html`): sección de productos digitales y sección "Servicios 1 a 1" con los cuatro servicios.
 - **Linktree** (`site/INDEX-GCD-LINKS.html`): los 7 productos y servicios.
 - **Referidos** (`site/LINKS-REFERIDOS-GCD.html`): los 5 productos digitales, con link visible para copiar.
 - **Landings de venta**: cada una compra en su producto (`LANDING-PACK-STARTER`, `LANDING-5-AREAS`, `LANDING-DIAGNOSTICO`, `LANDING-CALCULADORA`, `LANDING-PLAN-15`, `DIAGNOSTICO-FACTOR-LIMITANTE`, `LANDING-SISTEMA-5-PILARES`).
