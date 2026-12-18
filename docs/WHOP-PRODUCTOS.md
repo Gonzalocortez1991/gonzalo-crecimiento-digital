@@ -187,7 +187,7 @@ Se generan con `npm run covers` (`tools/make-covers.mjs`) y quedan en **`_privat
 - **Entrega:** `MENTORIA-5-PILARES.pdf`
 - **Descripción:**
 
-> 7 sesiones 1 a 1 + soporte 30 días. Implementamos el sistema completo (marketing, IA, crecimiento, finanzas y cripto) con roadmap de 90 días y acompañamiento entre sesiones.
+> Mentoría 1 a 1 para profesionales independientes que ya facturan pero dependen de sus horas. 7 sesiones (13 horas): 1 de diagnóstico con el Diagnosticador de 5 Áreas y 6 de 2 horas para ordenar marketing, IA, crecimiento, finanzas y capital. Soporte WhatsApp 30 días, grabaciones y roadmap de 90 días.
 
 ---
 

@@ -344,17 +344,18 @@ const paginas = [
     ids: ['mentoria-5-pilares', 'servicio'],
     sub: 'Tu compra se acreditó. Te enviamos un PDF con el roadmap de las 7 sesiones y el link para coordinar la primera.',
     items: [
-      '<strong>7 sesiones 1 a 1</strong> — una por semana',
+      '<strong>Diagnóstico con el HTML de 5 Áreas</strong> — 60 minutos',
+      '<strong>6 sesiones de 2 horas</strong> — una por semana',
       '<strong>Soporte 30 días</strong> — por WhatsApp, de lunes a viernes',
       '<strong>Roadmap de 90 días</strong> — prioridades 30-60-90',
-      '<strong>Grabaciones y material</strong> — de cada sesión',
+      '<strong>Grabaciones y resumen</strong> — de cada sesión',
     ],
     steps: [
       ['Descargá el PDF', 'Está en el email de la compra y tiene el link de WhatsApp.'],
       ['Coordiná la primera sesión', 'Respondo en menos de 24 horas hábiles.'],
-      ['Arrancamos por diagnóstico', 'En la sesión 1 hacemos el mapa de las 5 áreas y el orden de ejecución.'],
+      ['Arrancamos por diagnóstico', 'Usamos el Diagnosticador de 5 Áreas en pantalla y salís con una prioridad.'],
     ],
-    nota: '<strong>Frecuencia:</strong> una sesión por semana. <strong>Reprogramación:</strong> avisando con 24 horas. <strong>Material:</strong> todo queda grabado y con resumen escrito.',
+    nota: '<strong>Duración:</strong> 13 horas en total (1 h de diagnóstico + 6 × 2 h). <strong>Reprogramación:</strong> avisando con 24 horas. <strong>Material:</strong> todo queda grabado y con resumen escrito.',
     wa: 'Hola Gonzalo, compré la Mentoría 5 Pilares. Quiero coordinar la primera sesión.',
   },
 ];
