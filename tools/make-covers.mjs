@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const SRC_DIR = join(ROOT, 'docs', 'cover-src');
 // Uso interno: fuera de site/ para que no se publique y dentro de _private para que no se versione.
-const OUT_DIR = join(ROOT, '_private', 'activos', 'covers');
+const OUT_DIR = join(ROOT, '_private', 'activos', '02-covers');
 
 const SIZE = 800;
 const DESIGN = 1200;
@@ -166,15 +166,15 @@ const covers = [
     eyebrow: 'Sistema completo · 5 módulos',
     title: 'Las <span class="hl">5 Áreas</span>',
     sub: 'Marketing · IA · Crecimiento · Finanzas · Cripto, en orden.',
-    tags: ['Sistema completo', '5 módulos', 'Reto 30 días'],
+    tags: ['Sistema completo', '5 módulos', 'Reto 21 días'],
   },
   {
     file: 'sesion-base',
     ghost: '60',
     eyebrow: 'Servicio 1 a 1 · Sesión',
     title: 'Sesión Base <span class="hl">1 a 1</span>',
-    sub: 'Una hora para ordenar tus 5 áreas y salir con un plan.',
-    tags: ['60 minutos', 'Grabación', 'Resumen escrito'],
+    sub: 'Mapa de 5 áreas + una pieza hecha en vivo.',
+    tags: ['60 minutos', 'Plan 7 días', 'Se descuenta de la Mentoría'],
   },
   {
     file: 'programa-2-sesiones',
@@ -183,15 +183,6 @@ const covers = [
     title: 'Programa <span class="hl">2 sesiones</span>',
     sub: 'Dos horas de trabajo, con tareas entre medio.',
     tags: ['2 × 60 min', 'Tareas', 'Grabaciones'],
-  },
-  {
-    file: 'diagnostico-factor-limitante',
-    ghost: 'FL',
-    eyebrow: 'Servicio 1 a 1 · Diagnóstico',
-    small: true,
-    title: 'Diagnóstico de <span class="hl">Factor Limitante</span>',
-    sub: 'Encontrá el único cuello de botella que frena tu crecimiento.',
-    tags: ['60–90 min', 'Plan 30 días', 'Garantía 100%'],
   },
   {
     file: 'mentoria-5-pilares',
@@ -229,7 +220,7 @@ try {
     await page.goto(pathToFileURL(srcPath).href, { waitUntil: 'networkidle' });
     await page.screenshot({ path: join(OUT_DIR, c.file + '.jpg'), type: 'jpeg', quality: 82 });
     await page.close();
-    console.log('Imagen: _private/activos/covers/' + c.file + '.jpg');
+    console.log('Imagen: _private/activos/02-covers/' + c.file + '.jpg');
   }
 } finally {
   await browser.close();

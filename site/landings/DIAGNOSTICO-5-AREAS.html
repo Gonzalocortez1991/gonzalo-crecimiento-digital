@@ -466,14 +466,17 @@ body {
     <div class="intro-wrap">
       <div class="intro-icon">🧠</div>
       <h1 class="intro-title">Descubrí <span class="hl">tu punto de partida</span> en 3 minutos</h1>
-      <p class="intro-sub">10 preguntas para medir tu nivel en Marketing, IA, Crecimiento, Finanzas y Cripto. Al final te mostramos por dónde arrancar.</p>
+      <p class="intro-sub">10 preguntas para mostrar tu punto de partida. Elegí si estás arrancando o si ya tenés algo en marcha: las preguntas se adaptan a vos.</p>
       <div class="intro-features">
         <span><span class="ck">✓</span> 10 preguntas</span>
         <span><span class="ck">✓</span> 3 minutos</span>
         <span><span class="ck">✓</span> Resultado visual</span>
         <span><span class="ck">✓</span> Plan personalizado</span>
       </div>
-      <button class="btn" onclick="startQuiz()">Comenzar diagnóstico →</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
+        <button class="btn" onclick="startQuiz('beginner')">Estoy arrancando →</button>
+        <button class="btn btn-outline" onclick="startQuiz('business')">Ya tengo algo en marcha →</button>
+      </div>
     </div>
   </div>
 
@@ -586,12 +589,47 @@ const QUESTIONS = [
   ]}
 ];
 
+const QUESTIONS_BEGINNER = [
+  { area: 'Marketing', icon: '🎯', q: '¿Sabés qué es un embudo de captura?', opts: [
+    { text: 'Sí, y armé uno', score: 3 }, { text: 'Sé qué es pero no lo armé', score: 2 }, { text: 'No sé qué es', score: 1 }
+  ]},
+  { area: 'Marketing', icon: '🎯', q: '¿Tenés claro a quién le querés vender?', opts: [
+    { text: 'Sí, tengo una persona concreta', score: 3 }, { text: 'Más o menos', score: 2 }, { text: 'No lo pensé', score: 1 }
+  ]},
+  { area: 'IA', icon: '🤖', q: '¿Usaste alguna herramienta de IA?', opts: [
+    { text: 'Sí, seguido', score: 3 }, { text: 'La probé una vez', score: 2 }, { text: 'Nunca', score: 1 }
+  ]},
+  { area: 'IA', icon: '🤖', q: '¿Sabés qué es un prompt?', opts: [
+    { text: 'Sí, escribo los míos', score: 3 }, { text: 'Sé qué es pero no los escribo', score: 2 }, { text: 'No sé qué es', score: 1 }
+  ]},
+  { area: 'Crecimiento', icon: '📈', q: '¿Tenés una lista de contactos o seguidores?', opts: [
+    { text: 'Sí', score: 3 }, { text: 'Tengo pocos', score: 2 }, { text: 'No', score: 1 }
+  ]},
+  { area: 'Crecimiento', icon: '📈', q: '¿Medís de algún modo lo que hacés?', opts: [
+    { text: 'Sí, con números', score: 3 }, { text: 'A veces', score: 2 }, { text: 'No', score: 1 }
+  ]},
+  { area: 'Finanzas', icon: '💰', q: '¿Llevás un registro de ingresos y gastos?', opts: [
+    { text: 'Sí', score: 3 }, { text: 'Más o menos', score: 2 }, { text: 'No', score: 1 }
+  ]},
+  { area: 'Finanzas', icon: '💰', q: '¿Sabés calcular cuánto te cuesta vender algo?', opts: [
+    { text: 'Sí', score: 3 }, { text: 'Más o menos', score: 2 }, { text: 'No', score: 1 }
+  ]},
+  { area: 'Cripto', icon: '₿', q: '¿Sabés qué es una stablecoin?', opts: [
+    { text: 'Sí', score: 3 }, { text: 'Escuché hablar', score: 2 }, { text: 'No', score: 1 }
+  ]},
+  { area: 'Cripto', icon: '₿', q: '¿Tenés cuenta en un exchange o billetera?', opts: [
+    { text: 'Sí', score: 3 }, { text: 'La probé', score: 2 }, { text: 'No', score: 1 }
+  ]}
+];
+
 const AREAS = ['Marketing','IA','Crecimiento','Finanzas','Cripto'];
 const AREA_ICONS = { 'Marketing':'🎯','IA':'🤖','Crecimiento':'📈','Finanzas':'💰','Cripto':'₿' };
 
 // ===== STATE =====
 let currentQ = 0;
 let answers = [];
+let MODE = 'business';
+let ACTIVE_QUESTIONS = QUESTIONS;
 
 // ===== DOM REFS =====
 const screenIntro = document.getElementById('screenIntro');
@@ -609,7 +647,9 @@ function showScreen(id) {
   document.getElementById(id).classList.add('active');
 }
 
-function startQuiz() {
+function startQuiz(mode) {
+  MODE = mode === 'beginner' ? 'beginner' : 'business';
+  ACTIVE_QUESTIONS = MODE === 'beginner' ? QUESTIONS_BEGINNER : QUESTIONS;
   currentQ = 0;
   answers = [];
   showScreen('screenQuiz');
@@ -618,8 +658,8 @@ function startQuiz() {
 }
 
 function renderQuestion() {
-  const q = QUESTIONS[currentQ];
-  const total = QUESTIONS.length;
+  const q = ACTIVE_QUESTIONS[currentQ];
+  const total = ACTIVE_QUESTIONS.length;
   const pct = Math.round((currentQ / total) * 100);
   qLabel.textContent = `Pregunta ${currentQ + 1} de ${total} — ${q.area}`;
   qPct.textContent = `${pct}%`;
@@ -652,7 +692,7 @@ function selectOption(idx) {
 
 function nextQuestion() {
   if (answers[currentQ] === undefined) return;
-  if (currentQ === QUESTIONS.length - 1) { showResults(); return; }
+  if (currentQ === ACTIVE_QUESTIONS.length - 1) { showResults(); return; }
   currentQ++;
   renderQuestion();
 }
@@ -665,14 +705,14 @@ function prevQuestion() {
 
 // ===== RESULTS =====
 function showResults() {
-  const total = QUESTIONS.length;
+  const total = ACTIVE_QUESTIONS.length;
   progressFill.style.width = '100%';
   qPct.textContent = '100%';
 
   // Score per area
   const scores = {};
   AREAS.forEach(a => scores[a] = 0);
-  QUESTIONS.forEach((q, i) => {
+  ACTIVE_QUESTIONS.forEach((q, i) => {
     if (answers[i] !== undefined) {
       const val = q.opts[answers[i]].score;
       // Múltiples preguntas por área: sumamos
@@ -704,9 +744,15 @@ function showResults() {
   hud.innerHTML = AREAS.map(a => {
     const n = normalized[a];
     let level, label;
-    if (n.raw >= 5) { level = 'level-strong'; label = '✅ Fortaleza'; }
-    else if (n.raw >= 3) { level = 'level-mid'; label = '⚠️ En desarrollo'; }
-    else { level = 'level-low'; label = '❌ Prioritario'; }
+    if (MODE === 'beginner') {
+      if (n.raw >= 5) { level = 'level-strong'; label = '✅ Ya lo conozco'; }
+      else if (n.raw >= 3) { level = 'level-mid'; label = '📚 Para reforzar'; }
+      else { level = 'level-low'; label = '🌱 Para empezar'; }
+    } else {
+      if (n.raw >= 5) { level = 'level-strong'; label = '✅ Fortaleza'; }
+      else if (n.raw >= 3) { level = 'level-mid'; label = '⚠️ En desarrollo'; }
+      else { level = 'level-low'; label = '❌ Prioritario'; }
+    }
     if (a === weakest && n.raw < 5) level = 'level-low';
     return `<div class="hud-item ${level}">
       <div class="area-icon">${AREA_ICONS[a]}</div>
@@ -720,24 +766,23 @@ function showResults() {
   const pBox = document.getElementById('priorityBox');
   const wScore = normalized[weakest].raw;
   if (wScore < 5) {
-    const steps = getStepsForArea(weakest, wScore);
+    const steps = MODE === 'beginner' ? getBeginnerStepsForArea(weakest) : getStepsForArea(weakest, wScore);
     pBox.innerHTML = `
-      <div class="p-label">// TU ÁREA PRIORITARIA</div>
+      <div class="p-label">// ${MODE === 'beginner' ? 'TU ORDEN PARA APRENDER' : 'TU ÁREA PRIORITARIA'}</div>
       <div class="p-title">${AREA_ICONS[weakest]} Arrancá por <span style="color:var(--neon);">${weakest}</span></div>
-      <div class="p-text">${weakest} es tu punto de partida. Una vez que domines esto, las demás áreas conectan naturalmente.</div>
+      <div class="p-text">${MODE === 'beginner' ? 'No hace falta saber nada de antemano. Esta es tu primera área y estas son las tareas que te destraban.' : weakest + ' es tu punto de partida. Una vez que domines esto, las demás áreas conectan naturalmente.'}</div>
       <ol class="p-steps">${steps.map(s => `<li>${s}</li>`).join('')}</ol>
     `;
   } else {
     if (allStrong) {
+      const steps = MODE === 'beginner'
+        ? ['Ya conocés las 5 áreas: pasá a ordenarlas en un sistema', 'Elegí un área para profundizar', 'Usá la Sesión Base para leer tu mapa con ayuda']
+        : ['Profundizá en el área que más rendimiento te da', 'Automatizá procesos con IA', 'Escalá con sesiones 1:1 para un plan personalizado'];
       pBox.innerHTML = `
-        <div class="p-label" style="color:var(--success);">// ESTADO GENERAL</div>
-        <div class="p-title">✅ Tenés un sistema sólido</div>
-        <div class="p-text">Todas tus áreas están niveladas. Ahora es momento de escalar. El siguiente paso es optimizar cada área con herramientas avanzadas.</div>
-        <ol class="p-steps">
-          <li>Profundizá en el área que más rendimiento te da</li>
-          <li>Automatizá procesos con IA</li>
-          <li>Escalá con sesiones 1:1 para un plan personalizado</li>
-        </ol>
+        <div class="p-label" style="color:var(--success);">// ${MODE === 'beginner' ? 'BASE LISTA' : 'ESTADO GENERAL'}</div>
+        <div class="p-title">${MODE === 'beginner' ? '✅ Ya tenés la base' : '✅ Tenés un sistema sólido'}</div>
+        <div class="p-text">${MODE === 'beginner' ? 'Ya sabés de qué se trata cada área. El próximo paso es ordenarlas y aplicarlas.' : 'Todas tus áreas están niveladas. Ahora es momento de escalar.'}</div>
+        <ol class="p-steps">${steps.map(s => '<li>' + s + '</li>').join('')}</ol>
       `;
     } else {
       pBox.innerHTML = `
@@ -754,15 +799,26 @@ function showResults() {
   }
 
   // Title
-  document.getElementById('resultTitle').textContent = allStrong ? '✅ Sistema equilibrado' : `Tu punto de partida es ${weakest}`;
+  document.getElementById('resultTitle').textContent = allStrong ? (MODE === 'beginner' ? '✅ Ya conocés las 5 áreas' : '✅ Sistema equilibrado') : `Tu punto de partida es ${weakest}`;
   document.getElementById('resultSub').textContent = allStrong
-    ? 'Todas tus áreas están niveladas. Ahora escalá.'
+    ? (MODE === 'beginner' ? 'Ya tenés la base. Ahora pasá a ordenar lo que sabés.' : 'Todas tus áreas están niveladas. Ahora escalá.')
     : `Basado en tus respuestas, ${weakest} es donde tenés más margen para crecer.`;
 
   // Store data for form
-  document.getElementById('diagnosticoData').value = JSON.stringify(normalized);
+  document.getElementById('diagnosticoData').value = JSON.stringify(Object.assign({}, normalized, { _mode: MODE }));
 
   showScreen('screenResult');
+}
+
+function getBeginnerStepsForArea(area) {
+  const steps = {
+    'Marketing': ['Entendé qué es un embudo con el ejemplo del mapa', 'Elegí una persona concreta a la que querés ayudar', 'Escribí tu primer copy de 3 líneas'],
+    'IA': ['Probá una herramienta de IA con una tarea simple', 'Guardá 3 prompts que te sirvan', 'Usá IA para generar ideas de contenido'],
+    'Crecimiento': ['Definí una métrica simple por semana', 'Armá tu primera lista de 10 contactos', 'Publicá una pieza y mirá el resultado'],
+    'Finanzas': ['Anotá ingresos y gastos en una hoja', 'Calculá cuánto necesitás vender para un objetivo', 'Definí un precio provisional'],
+    'Cripto': ['Entendé qué es una stablecoin con un ejemplo', 'Elegí una cuenta segura para empezar', 'No inviertas hasta terminar las otras áreas']
+  };
+  return steps[area] || [];
 }
 
 function getStepsForArea(area, score) {

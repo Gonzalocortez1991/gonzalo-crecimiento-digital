@@ -17,6 +17,10 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/LANDING-GCD.html", "destination": "/", "permanent": true },
+    { "source": "/landings/LANDING-GCD.html", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/links", "destination": "/INDEX-GCD-LINKS.html" },
     { "source": "/referidos", "destination": "/LINKS-REFERIDOS-GCD.html" },
@@ -28,8 +32,6 @@
     { "source": "/pack-starter", "destination": "/landings/LANDING-PACK-STARTER.html" },
     { "source": "/5-areas", "destination": "/landings/LANDING-5-AREAS.html" },
     { "source": "/diagnostico", "destination": "/landings/FORMULARIO-DIAGNOSTICO-GCD.html" },
-    { "source": "/factor-limitante", "destination": "/landings/DIAGNOSTICO-FACTOR-LIMITANTE.html" },
-    { "source": "/diagnostico-factor", "destination": "/landings/DIAGNOSTICO-FACTOR-LIMITANTE.html" },
     { "source": "/diagnostico.pdf", "destination": "/assets/DIAGNOSTICO-GCD-LINK.pdf" },
     { "source": "/WEBINAR-5-AREAS.html", "destination": "/landings/WEBINAR-5-AREAS.html" },
     { "source": "/PLAN-15-MIN-DIA.html", "destination": "/landings/PLAN-15-MIN-DIA.html" },
@@ -47,12 +49,10 @@
     { "source": "/GRACIAS-5AREAS.html", "destination": "/landings/GRACIAS-5AREAS.html" },
     { "source": "/GRACIAS-SESION.html", "destination": "/landings/GRACIAS-SESION.html" },
     { "source": "/GRACIAS-PROGRAMA.html", "destination": "/landings/GRACIAS-PROGRAMA.html" },
-    { "source": "/GRACIAS-FACTOR.html", "destination": "/landings/GRACIAS-FACTOR.html" },
     { "source": "/GRACIAS-MENTORIA.html", "destination": "/landings/GRACIAS-MENTORIA.html" },
     { "source": "/FORMULARIO-DIAGNOSTICO-GCD.html", "destination": "/landings/FORMULARIO-DIAGNOSTICO-GCD.html" },
     { "source": "/DIAGNOSTICO-5-AREAS.html", "destination": "/landings/DIAGNOSTICO-5-AREAS.html" },
     { "source": "/CALCULADORA-PERDIDA-DESORDEN.html", "destination": "/landings/CALCULADORA-PERDIDA-DESORDEN.html" },
-    { "source": "/landings/LANDING-GCD.html", "destination": "/LANDING-GCD.html" },
     { "source": "/alaya/", "destination": "/alaya/LANDING-CENTRAL-ESCALAMIENTO.html" },
     { "source": "/alaya-a", "destination": "/alaya/LANDING-ALAYA-A.html" },
     { "source": "/alaya-b", "destination": "/alaya/LANDING-ALAYA-B.html" },

@@ -3,7 +3,7 @@
 Fichas listas para copiar y pegar al crear cada producto en Whop.
 Base de URLs: `https://landing-gcd.vercel.app`
 
-Escalera: **gratis → 4 → 14 → 90 → 150**.
+Escalera: **gratis → 4 → 14 → 24 → 40 → 150**.
 
 | # | Nombre interno | Título | Precio | Redirect post-compra | Imagen | URL pública |
 | --- | --- | --- | ---: | --- | --- | --- |
@@ -14,7 +14,6 @@ Escalera: **gratis → 4 → 14 → 90 → 150**.
 | 5 | `las-5-areas` | Las 5 Áreas — Sistema Digital Completo | USD 14 | `/GRACIAS-5AREAS.html` | `las-5-areas.jpg` | `/las-5-areas-sistema-digital-completo/` |
 | 6 | `sesion-base` | Sesión Base 1 a 1 (60 min) | USD 24 | `/GRACIAS-SESION.html` | `sesion-base.jpg` | `/sesion-base-1-a-1-60-min/` |
 | 7 | `programa-2-sesiones` | Programa 2 Sesiones | USD 40 | `/GRACIAS-PROGRAMA.html` | `programa-2-sesiones.jpg` | `/programa-2-sesiones/` |
-| 8 | `diagnostico-factor-limitante` | Diagnóstico de Factor Limitante | USD 90 | `/GRACIAS-FACTOR.html` | `diagnostico-factor-limitante.jpg` | `/diagnostico-de-factor-limitante/` |
 | 9 | `mentoria-5-pilares` | Mentoría 5 Pilares | USD 150 (o 2 × 80) | `/GRACIAS-MENTORIA.html` | `mentoria-5-pilares.jpg` | `/mentoria-5-pilares/` |
 
 Las URLs públicas se resuelven contra la base de la tienda: **`https://whop.com/sistema-gcd-digital-growth/`**. Los 5 productos digitales se venden con el checkout propio de Whop.
@@ -32,22 +31,21 @@ Estos son los 9 links de venta. Se usan en el sitio y son los mismos que se comp
 | Las 5 Áreas | https://whop.com/sistema-gcd-digital-growth/las-5-areas-sistema-digital-completo/ |
 | Sesión Base 1 a 1 | https://whop.com/sistema-gcd-digital-growth/sesion-base-1-a-1-60-min/ |
 | Programa 2 Sesiones | https://whop.com/sistema-gcd-digital-growth/programa-2-sesiones/ |
-| Diagnóstico de Factor Limitante | https://whop.com/sistema-gcd-digital-growth/diagnostico-de-factor-limitante/ |
 | Mentoría 5 Pilares | https://whop.com/sistema-gcd-digital-growth/mentoria-5-pilares/ |
 
 ### Dónde está cada link en el sitio
 
 - **Home** (`site/index.html`): los 4 CTA de servicios y el bloque del Pack Starter.
-- **Landing de marca** (`site/LANDING-GCD.html`): sección de productos digitales y sección "Servicios 1 a 1" con los cuatro servicios.
-- **Linktree** (`site/INDEX-GCD-LINKS.html`): los 7 productos y servicios.
+- **Home / landing de marca** (`site/index.html`): única entrada principal, con la sección *Cómo arrancás* y los tres servicios 1 a 1. `LANDING-GCD.html` se fusionó acá y sus URLs redirigen a `/`.
+- **Linktree** (`site/INDEX-GCD-LINKS.html`): los 6 productos y servicios.
 - **Referidos** (`site/LINKS-REFERIDOS-GCD.html`): los 5 productos digitales, con link visible para copiar.
-- **Landings de venta**: cada una compra en su producto (`LANDING-PACK-STARTER`, `LANDING-5-AREAS`, `LANDING-DIAGNOSTICO`, `LANDING-CALCULADORA`, `LANDING-PLAN-15`, `DIAGNOSTICO-FACTOR-LIMITANTE`, `LANDING-SISTEMA-5-PILARES`).
+- **Landings de venta**: cada una compra en su producto (`LANDING-PACK-STARTER`, `LANDING-5-AREAS`, `LANDING-DIAGNOSTICO`, `LANDING-CALCULADORA`, `LANDING-PLAN-15`, `LANDING-SISTEMA-5-PILARES`).
 - **Herramientas públicas**: la Calculadora y el Plan 15 cierran con un botón de compra directo a Whop.
 - **Webinar 5 Áreas, muestra del ebook y toolkit de prompts**: CTA al producto correspondiente.
 
 ## Imágenes de presentación
 
-Se generan con `npm run covers` (`tools/make-covers.mjs`) y quedan en **`_private/activos/covers/`**, en 800 × 800 px JPG (~35–40 KB).
+Se generan con `npm run covers` (`tools/make-covers.mjs`) y quedan en **`_private/activos/02-covers/`**, en 800 × 800 px JPG (~35–40 KB).
 
 > Uso interno. No se commitean ni se publican: `_private/` está ignorado por git y queda fuera de `site/`, así que no se sube a Vercel. Se suben a mano a Whop.
 
@@ -60,7 +58,6 @@ Se generan con `npm run covers` (`tools/make-covers.mjs`) y quedan en **`_privat
 | Las 5 Áreas | `las-5-areas.jpg` |
 | Sesión Base | `sesion-base.jpg` |
 | Programa 2 Sesiones | `programa-2-sesiones.jpg` |
-| Diagnóstico Factor Limitante | `diagnostico-factor-limitante.jpg` |
 | Mentoría 5 Pilares | `mentoria-5-pilares.jpg` |
 
 ---
@@ -131,7 +128,7 @@ Se generan con `npm run covers` (`tools/make-covers.mjs`) y quedan en **`_privat
 - **Entrega:** `LAS-5-AREAS.zip` — guía interactiva, PDF y 3 bonuses · `GUIA-LAS-5-AREAS.pdf`
 - **Descripción:**
 
-> Los 5 módulos interactivos con checklists, herramientas y prompts de IA: Marketing, IA, Crecimiento, Finanzas y Cripto, en orden. Incluye reto guiado de 30 días.
+> Los módulos interactivos con checklists, herramientas y prompts de IA: Marketing, IA, Crecimiento y Finanzas en orden, más Cripto como módulo opcional. Incluye reto guiado de 21 días y plantilla de finanzas.
 
 ---
 
@@ -145,7 +142,7 @@ Se generan con `npm run covers` (`tools/make-covers.mjs`) y quedan en **`_privat
 - **Entrega:** `SESION-BASE.pdf`
 - **Descripción:**
 
-> Una hora con Gonzalo para ordenar tus 5 áreas y salir con un plan concreto. Incluye grabación de la sesión, PDF resumen y audio de 35 minutos.
+> Una hora de trabajo con Gonzalo. Completamos juntos el Diagnosticador de 5 Áreas, armamos tu mapa y dejamos una pieza lista sobre el área que te frena. Salís con mapa, pieza hecha, grabación y plan de 7 días. Si después pasás a la Mentoría 5 Pilares, la Sesión 0 no se repite y los $24 se descuentan del total.
 
 ---
 
@@ -163,21 +160,7 @@ Se generan con `npm run covers` (`tools/make-covers.mjs`) y quedan en **`_privat
 
 ---
 
-## 8. Diagnóstico de Factor Limitante
-
-- **Nombre interno:** `diagnostico-factor-limitante`
-- **Título:** Diagnóstico de Factor Limitante
-- **URL Whop:** `https://whop.com/sistema-gcd-digital-growth/diagnostico-de-factor-limitante/`
-- **Precio:** USD 90 · pago único
-- **Redirect:** `https://landing-gcd.vercel.app/GRACIAS-FACTOR.html`
-- **Entrega:** `DIAGNOSTICO-FACTOR-LIMITANTE.pdf`
-- **Descripción:**
-
-> Formulario previo + sesión de 60–90 min. Detectamos el único cuello de botella que frena tu crecimiento y salís con un plan de 30 días por escrito, más la grabación. Cupos limitados: 4 por semana. Si no encontrás tu factor limitante, te devuelvo el 100%.
-
----
-
-## 9. Mentoría 5 Pilares
+## 8. Mentoría 5 Pilares
 
 - **Nombre interno:** `mentoria-5-pilares`
 - **Título:** Mentoría 5 Pilares
@@ -187,7 +170,7 @@ Se generan con `npm run covers` (`tools/make-covers.mjs`) y quedan en **`_privat
 - **Entrega:** `MENTORIA-5-PILARES.pdf`
 - **Descripción:**
 
-> Mentoría 1 a 1 para profesionales independientes que ya facturan pero dependen de sus horas. 7 sesiones (13 horas): 1 de diagnóstico con el Diagnosticador de 5 Áreas y 6 de 2 horas para ordenar marketing, IA, crecimiento, finanzas y capital. Soporte WhatsApp 30 días, grabaciones y roadmap de 90 días.
+> Mentoría 1 a 1 para quien quiere aprender las 5 áreas desde cero y para quien ya tiene un negocio, es emprendedor o profesional y quiere ordenarlo. 7 sesiones (13 horas): 1 de diagnóstico adaptado con el Diagnosticador de 5 Áreas (ruta de aprendizaje si arrancás, prioridad y factor limitante si ya operás) y 6 de 2 horas para recorrer marketing, IA (incluye IA agéntica con OpenCode), crecimiento, finanzas y capital. Soporte WhatsApp 30 días, grabaciones y roadmap de 90 días.
 
 ---
 
@@ -201,17 +184,16 @@ Todos se suben **como archivo** dentro de Whop, no como enlace. Están en `_priv
 | 2 | Diagnosticador | `DIAGNOSTICO-5-AREAS.html` + `GUIA-DIAGNOSTICO-5-AREAS.pdf` | 205 KB |
 | 3 | Calculadora | `CALCULADORA-PERDIDA-DESORDEN.html` + `GUIA-CALCULADORA.pdf` | 189 KB |
 | 4 | Plan 15 Min | `PLAN-15-MIN-DIA.html` + `GUIA-PLAN-15.pdf` | 191 KB |
-| 5 | Las 5 Áreas | `LAS-5-AREAS.zip` + `GUIA-LAS-5-AREAS.pdf` | 786 KB |
+| 5 | Las 5 Áreas | `LAS-5-AREAS.zip` + `GUIA-LAS-5-AREAS.pdf` | 619 KB |
 | 6 | Sesión Base | `SESION-BASE.pdf` | 176 KB |
 | 7 | Programa 2 Sesiones | `PROGRAMA-2-SESIONES.pdf` | 176 KB |
-| 8 | Diagnóstico Factor Limitante | `DIAGNOSTICO-FACTOR-LIMITANTE.pdf` | 193 KB |
-| 9 | Mentoría 5 Pilares | `MENTORIA-5-PILARES.pdf` | 187 KB |
+| 8 | Mentoría 5 Pilares | `MENTORIA-5-PILARES.pdf` | 187 KB |
 
 Las herramientas y Las 5 Áreas incluyen un `LEEME.txt` que explica cómo abrirlas. Las versiones que se entregan ya no tienen el botón de compra ni el formulario de captación: el comprador ve la herramienta completa y un bloque de "producto adquirido".
 
 ## Guías de inicio (PDF)
 
-Cada producto digital incluye un PDF de una página con instrucciones. Se generan con `npm run pdf` y quedan en `_private/activos/guias/`:
+Cada producto digital incluye un PDF de una página con instrucciones. Se generan con `npm run pdf` y quedan en `_private/activos/03-guias/`:
 
 | Producto | PDF |
 | --- | --- |
@@ -221,11 +203,11 @@ Cada producto digital incluye un PDF de una página con instrucciones. Se genera
 | Plan 15 Min | `GUIA-PLAN-15.pdf` |
 | Las 5 Áreas | `GUIA-LAS-5-AREAS.pdf` |
 
-Cada una trae: qué compró el cliente, los 3 pasos para abrirlo, qué incluye, cómo aprovecharlo y el link de WhatsApp. Las de servicios (06–09) son los PDFs de la sección anterior: ya cumplen esa función.
+Cada una trae: qué compró el cliente, los 3 pasos para abrirlo, qué incluye, cómo aprovecharlo y el link de WhatsApp. Las de servicios (06–08) son los PDFs de la sección anterior: ya cumplen esa función.
 
 ## Páginas de gracias
 
-Se generan con `npm run thanks` (`tools/make-thanks.mjs`) y viven en `site/landings/`. Las 9 tienen la misma estructura: qué recibís, 3 próximos pasos, un aviso y soporte por WhatsApp. No mencionan ninguna plataforma de pago y llevan `noindex`.
+Se generan con `npm run thanks` (`tools/make-thanks.mjs`) y viven en `site/landings/`. Las 8 tienen la misma estructura: qué recibís, 3 próximos pasos, un aviso y soporte por WhatsApp. No mencionan ninguna plataforma de pago y llevan `noindex`.
 
 | # | Producto | URL |
 | --- | --- | --- |
@@ -236,12 +218,11 @@ Se generan con `npm run thanks` (`tools/make-thanks.mjs`) y viven en `site/landi
 | 5 | Las 5 Áreas | `/GRACIAS-5AREAS.html` |
 | 6 | Sesión Base | `/GRACIAS-SESION.html` |
 | 7 | Programa 2 Sesiones | `/GRACIAS-PROGRAMA.html` |
-| 8 | Diagnóstico Factor Limitante | `/GRACIAS-FACTOR.html` |
-| 9 | Mentoría 5 Pilares | `/GRACIAS-MENTORIA.html` |
+| 8 | Mentoría 5 Pilares | `/GRACIAS-MENTORIA.html` |
 
 ## Notas de carga en Whop
 
-- **Todo se entrega como archivo.** Los 9 productos tienen su archivo en `entrega/`; la página de gracias solo informa el envío.
+- **Todo se entrega como archivo.** Los 8 productos tienen su archivo en `entrega/`; la página de gracias solo informa el envío.
 - **Guías de inicio:** los 5 productos digitales suman un PDF de una página con los pasos para abrir el archivo. Se suben al producto junto con el ZIP/HTML.
 - **Herramientas y Las 5 Áreas:** son HTML autocontenidos. Se abren con doble clic en Chrome, Edge o Firefox; el progreso se guarda en `localStorage` del navegador, sin servidor.
 - **Servicios 1 a 1:** se envía **solo un PDF** con los próximos pasos y el link de WhatsApp para agendar. No hay que entregar archivos extra ni accesos.
@@ -258,7 +239,6 @@ Se generan con `npm run pdf` y quedan en `site/assets/`:
 | --- | --- | --- |
 | Sesión Base 1 a 1 | `SESION-BASE.pdf` | `/GRACIAS-SESION.html` |
 | Programa 2 Sesiones | `PROGRAMA-2-SESIONES.pdf` | `/GRACIAS-PROGRAMA.html` |
-| Diagnóstico de Factor Limitante | `DIAGNOSTICO-FACTOR-LIMITANTE.pdf` | `/GRACIAS-FACTOR.html` |
 | Mentoría 5 Pilares | `MENTORIA-5-PILARES.pdf` | `/GRACIAS-MENTORIA.html` |
 
 Cada PDF incluye: la foto de perfil de Gonzalo como marca en el encabezado, qué compró el cliente, los 3 pasos siguientes, el link de WhatsApp para agendar, qué incluye el servicio y las reglas (reprogramación 24 h, cupos, garantía).

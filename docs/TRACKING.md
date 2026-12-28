@@ -40,14 +40,13 @@ Whop **no** está integrado por API: la conversión se mide en la página de gra
 | `InitiateCheckout` | Meta | Clic en cualquier CTA de compra |
 | `Purchase` | Meta | Carga de una página de gracias |
 | `purchase` | GA4 | Carga de una página de gracias |
-| `DiagnosticoInteres` | Meta | Interés en el diagnóstico de factor limitante |
 | `click_cta` | GA4 | Clics en CTA internos y de servicios |
 
 Hoy **no** hay `begin_checkout` en GA4. Si se agrega, no debe duplicar a `InitiateCheckout` de Meta.
 
 ## Páginas de gracias
 
-Las 9 se generan con `npm run thanks` desde `tools/make-thanks.mjs`.
+Las 8 se generan con `npm run thanks` desde `tools/make-thanks.mjs`.
 
 | Producto | Página | Valor |
 | --- | --- | ---: |
@@ -58,7 +57,6 @@ Las 9 se generan con `npm run thanks` desde `tools/make-thanks.mjs`.
 | Las 5 Áreas | `/GRACIAS-5AREAS.html` | 14 |
 | Sesión Base | `/GRACIAS-SESION.html` | 24 |
 | Programa 2 Sesiones | `/GRACIAS-PROGRAMA.html` | 40 |
-| Diagnóstico Factor Limitante | `/GRACIAS-FACTOR.html` | 90 |
 | Mentoría 5 Pilares | `/GRACIAS-MENTORIA.html` | 150 |
 
 ### Protección contra duplicados

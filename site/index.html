@@ -395,7 +395,7 @@
         }
 
         .hero h1 {
-            font-size: clamp(32px, 5vw, 56px);
+            font-size: clamp(30px, 4.4vw, 50px);
             font-weight: 700;
             line-height: 1.1;
             letter-spacing: -0.02em;
@@ -977,6 +977,7 @@
             color: var(--gray);
         }
 
+        #productos .service-tag { display: block; width: fit-content; }
         .service-tag {
             display: inline-block;
             margin-top: 20px;
@@ -2036,11 +2037,11 @@
 
         <div class="hero-content fade-up">
             <div class="hero-tag">Sistema v1.0</div>
-            <h1 class="glitch" data-text="Bases sobre escalamiento y estrategia digital">Bases sobre escalamiento y <span class="neon-text">estrategia digital</span></h1>
+            <h1>Conectá las 5 áreas<br>de tu negocio<br><span class="neon-text">en el orden exacto</span></h1>
             <div class="hero-sub">Marketing · IA · Crecimiento · Finanzas · Cripto</div>
-            <p class="hero-desc">Sesión de 1 hora para principiantes. El mapa que a mí me hubiera gustado tener cuando empecé.</p>
+            <p class="hero-desc">Arrancás desde cero o ya tenés algo en marcha: el orden cambia. Un sistema, no consejos sueltos. El mapa que a mí me hubiera gustado tener cuando empecé.</p>
             <div class="hero-buttons">
-                <button class="btn-neon" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">INFO</button>
+                <button class="btn-neon" onclick="document.getElementById('lead-magnet').scrollIntoView({behavior:'smooth'})">Descargá el mapa</button>
                 <button class="btn-ghost" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Conoce más</button>
             </div>
         </div>
@@ -2078,7 +2079,7 @@
                 <p class="lead-magnet-desc">Las 5 áreas conectadas en orden. El mapa que a mí me hubiera gustado tener cuando empecé.</p>
                 <div class="lead-magnet-features">
                     <div class="lead-magnet-feat"><div class="check"></div> Marketing → IA → Crecimiento → Finanzas → Cripto</div>
-                    <div class="lead-magnet-feat"><div class="check"></div> PDF resumen + 5 slides clave + audio 35 min</div>
+                    <div class="lead-magnet-feat"><div class="check"></div> Prólogo + capítulo 1 + plan de semana 1</div>
                     <div class="lead-magnet-feat"><div class="check"></div> Sin trámites. Solo el mapa.</div>
                 </div>
             </div>
@@ -2108,6 +2109,32 @@
                         <p>Revisá tu email (o carpeta de spam).<br>El mapa digital ya está en camino.</p>
                         <a href="#services" class="btn-neon" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Ver servicios →</a>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CÓMO ARRANCÁS HOY · fusión con LANDING-GCD -->
+    <section id="como-arrancas" style="background: var(--bg-2); border-top: 1px solid rgba(255,255,255,0.06); padding: 80px 24px;">
+        <div class="reveal" style="max-width: 1100px; margin: 0 auto; text-align: center;">
+            <div class="section-label" style="justify-content: center;">// el punto de partida</div>
+            <h2 class="section-title" style="text-align:center;">Un sistema, <span class="neon-text">no consejos sueltos</span></h2>
+            <p class="section-desc" style="margin: 0 auto 44px; text-align: center;">El mapa no existe en los libros. Existe en la práctica. Arrancás por donde corresponde, no por lo que más ruido hace.</p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; text-align:left;">
+                <div style="background:var(--bg); border:1px solid rgba(166,255,0,0.18); padding:26px;">
+                    <div style="font-family:'Syne Mono',monospace; font-size:11px; color:var(--neon); letter-spacing:.2em; margin-bottom:12px;">01 · LLEVATE LA MUESTRA</div>
+                    <h3 style="font-size:17px; margin-bottom:8px; color:#fff;">El mapa en tu email</h3>
+                    <p style="font-size:14px; color:var(--gray); line-height:1.65;">Prólogo, capítulo 1 y plan de la semana 1. Sin trámites.</p>
+                </div>
+                <div style="background:var(--bg); border:1px solid rgba(166,255,0,0.18); padding:26px;">
+                    <div style="font-family:'Syne Mono',monospace; font-size:11px; color:var(--neon); letter-spacing:.2em; margin-bottom:12px;">02 · ELEGÍ TU PUNTO DE PARTIDA</div>
+                    <h3 style="font-size:17px; margin-bottom:8px; color:#fff;">Arrancando o ya en marcha</h3>
+                    <p style="font-size:14px; color:var(--gray); line-height:1.65;">El Diagnosticador de 5 Áreas te da un orden para aprender o el área que te frena.</p>
+                </div>
+                <div style="background:var(--bg); border:1px solid rgba(166,255,0,0.18); padding:26px;">
+                    <div style="font-family:'Syne Mono',monospace; font-size:11px; color:var(--neon); letter-spacing:.2em; margin-bottom:12px;">03 · ELEGÍ TU NIVEL</div>
+                    <h3 style="font-size:17px; margin-bottom:8px; color:#fff;">Herramienta o acompañamiento</h3>
+                    <p style="font-size:14px; color:var(--gray); line-height:1.65;">De una herramienta de $4 a trabajar las 5 áreas conmigo, 1 a 1.</p>
                 </div>
             </div>
         </div>
@@ -2147,6 +2174,62 @@
         </div>
     </section>
 
+    <!-- PRODUCTOS DIGITALES -->
+    <section id="productos" style="border-top: 1px solid rgba(255,255,255,0.06);">
+        <div class="reveal" style="text-align:center;">
+            <div class="section-label" style="justify-content:center;">Herramientas y guías</div>
+            <h2 class="section-title">Elegí tu <span class="neon-text">nivel</span></h2>
+            <p class="section-desc" style="margin:0 auto 48px; text-align:center;">Autodiagnósticos, guías y herramientas listas para usar. Entrega inmediata, sin servidores ni cuentas.</p>
+        </div>
+        <div class="services-grid" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr));">
+            <div class="service-card" style="transition-delay: 0.1s;">
+                <div class="service-corner-tl"></div><div class="service-corner-br"></div>
+                <div class="service-number">[01] EBOOK</div>
+                <div class="service-title">Código de Fuga · Pack Starter</div>
+                <div class="service-price">$4 <span>USD</span></div>
+                <p class="service-desc">La historia real de cómo armé el sistema, con 3 bonuses.</p>
+                <div class="service-tag">Para arrancar</div>
+                <a href="https://whop.com/sistema-gcd-digital-growth/codigo-de-fuga-pack-starter/" target="_blank" rel="noopener" style="display:inline-block;margin-top:24px;padding:12px 24px;border:1px solid #25D366;color:#25D366;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;cursor:pointer;" onclick="gtag('event', 'click_cta', {event_category:'whop',event_label:'pack_starter'});">Comprar →</a>
+            </div>
+            <div class="service-card" style="transition-delay: 0.15s;">
+                <div class="service-corner-tl"></div><div class="service-corner-br"></div>
+                <div class="service-number">[02] HERRAMIENTA</div>
+                <div class="service-title">Diagnosticador de 5 Áreas</div>
+                <div class="service-price">$4 <span>USD</span></div>
+                <p class="service-desc">HTML interactivo con dos modos: orden para aprender o área prioritaria.</p>
+                <div class="service-tag">Punto de partida</div>
+                <a href="https://whop.com/sistema-gcd-digital-growth/diagnosticador-de-5-areas/" target="_blank" rel="noopener" style="display:inline-block;margin-top:24px;padding:12px 24px;border:1px solid #25D366;color:#25D366;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;cursor:pointer;" onclick="gtag('event', 'click_cta', {event_category:'whop',event_label:'diagnosticador'});">Comprar →</a>
+            </div>
+            <div class="service-card" style="transition-delay: 0.2s;">
+                <div class="service-corner-tl"></div><div class="service-corner-br"></div>
+                <div class="service-number">[03] HERRAMIENTA</div>
+                <div class="service-title">Calculadora de Pérdida</div>
+                <div class="service-price">$4 <span>USD</span></div>
+                <p class="service-desc">Sumá cursos, herramientas y pauta: lo que te costó probar sin orden.</p>
+                <div class="service-tag">Dato concreto</div>
+                <a href="https://whop.com/sistema-gcd-digital-growth/calculadora-de-perdida-por-desorden/" target="_blank" rel="noopener" style="display:inline-block;margin-top:24px;padding:12px 24px;border:1px solid #25D366;color:#25D366;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;cursor:pointer;" onclick="gtag('event', 'click_cta', {event_category:'whop',event_label:'calculadora'});">Comprar →</a>
+            </div>
+            <div class="service-card" style="transition-delay: 0.25s;">
+                <div class="service-corner-tl"></div><div class="service-corner-br"></div>
+                <div class="service-number">[04] HERRAMIENTA</div>
+                <div class="service-title">Plan 15 Minutos al Día</div>
+                <div class="service-price">$4 <span>USD</span></div>
+                <p class="service-desc">Una tarea diaria de 15 minutos para ordenar sin abrumarte.</p>
+                <div class="service-tag">Rutina</div>
+                <a href="https://whop.com/sistema-gcd-digital-growth/plan-15-minutos-al-dia/" target="_blank" rel="noopener" style="display:inline-block;margin-top:24px;padding:12px 24px;border:1px solid #25D366;color:#25D366;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;cursor:pointer;" onclick="gtag('event', 'click_cta', {event_category:'whop',event_label:'plan15'});">Comprar →</a>
+            </div>
+            <div class="service-card" style="transition-delay: 0.3s;">
+                <div class="service-corner-tl"></div><div class="service-corner-br"></div>
+                <div class="service-number">[05] SISTEMA COMPLETO</div>
+                <div class="service-title">Las 5 Áreas</div>
+                <div class="service-price">$14 <span>USD</span></div>
+                <p class="service-desc">5 módulos interactivos, guía en PDF, 10 prompts y reto de 21 días.</p>
+                <div class="service-tag">Guía completa</div>
+                <a href="https://whop.com/sistema-gcd-digital-growth/las-5-areas-sistema-digital-completo/" target="_blank" rel="noopener" style="display:inline-block;margin-top:24px;padding:12px 24px;border:1px solid #25D366;color:#25D366;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;cursor:pointer;" onclick="gtag('event', 'click_cta', {event_category:'whop',event_label:'las_5_areas'});">Comprar →</a>
+            </div>
+        </div>
+    </section>
+
     <!-- SERVICES -->
     <section id="services">
         <div class="smoke" style="top: 20%; right: 10%; opacity: 0.5;"></div>
@@ -2162,7 +2245,7 @@
                 <div class="service-number">[01] SESIÓN BASE</div>
                 <div class="service-title">Sesión Base 1h</div>
                 <div class="service-price">$24 <span>USD</span></div>
-                <p class="service-desc">Marketing → IA → Crecimiento → Finanzas → Cripto en orden. El punto de partida.</p>
+                <p class="service-desc">Diagnosticamos tus 5 áreas en vivo y armamos una pieza sobre el área que te frena. Mapa + plan de 7 días. Se descuenta de la Mentoría.</p>
                 <div class="service-tag">Principiantes</div>
                 <a href="https://whop.com/sistema-gcd-digital-growth/sesion-base-1-a-1-60-min/" target="_blank" rel="noopener" style="display:inline-block;margin-top:24px;padding:12px 24px;border:1px solid #25D366;color:#25D366;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;cursor:pointer;" onclick="gtag('event', 'click_cta', {event_category:'whop',event_label:'sesion_base'});">Reservar ahora</a>
             </div>
@@ -2179,17 +2262,7 @@
             <div class="service-card" style="transition-delay: 0.3s;">
                 <div class="service-corner-tl"></div>
                 <div class="service-corner-br"></div>
-                <div class="service-number">[03] DIAGNÓSTICO</div>
-                <div class="service-title">Factor Limitante</div>
-                <div class="service-price">$90 <span>USD</span></div>
-                <p class="service-desc">Sesión de 60–90 min. Detectamos el cuello de botella y salís con un plan de 30 días.</p>
-                <div class="service-tag">Avanzado</div>
-                <a href="https://whop.com/sistema-gcd-digital-growth/diagnostico-de-factor-limitante/" target="_blank" rel="noopener" style="display:inline-block;margin-top:24px;padding:12px 24px;border:1px solid #25D366;color:#25D366;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;cursor:pointer;" onclick="gtag('event', 'click_cta', {event_category:'whop',event_label:'diagnostico_factor_limitante'});">Ver diagnóstico</a>
-            </div>
-            <div class="service-card" style="transition-delay: 0.4s;">
-                <div class="service-corner-tl"></div>
-                <div class="service-corner-br"></div>
-                <div class="service-number">[04] MENTORÍA</div>
+                <div class="service-number">[03] MENTORÍA</div>
                 <div class="service-title">5 Pilares</div>
                 <div class="service-price">$150 <span>USD · o 2 × $80</span></div>
                 <p class="service-desc">7 sesiones 1 a 1 y soporte 30 días. El sistema completo, implementado con vos.</p>
@@ -2224,7 +2297,7 @@
                 </div>
             </div>
             <div class="case-result">
-                <div class="case-result-text"><span class="highlight">ROI: 3x</span> en una sola sesión</div>
+                <div class="case-result-text"><span class="highlight">ROI: 3x</span> en 30 días</div>
             </div>
             <div class="case-conclusion">No es magia. <span>Es conectar áreas en orden.</span></div>
         </div>
@@ -2329,7 +2402,7 @@
                     <span class="faq-plus">+</span>
                 </button>
                 <div class="faq-answer">
-                    <div class="faq-answer-inner">No, es para principiantes absolutos. Te guío desde cero si es necesario.</div>
+                    <div class="faq-answer-inner">No. Hay dos puntos de partida: si arrancás desde cero te doy un orden para aprender, y si ya tenés algo en marcha buscamos el área que te frena.</div>
                 </div>
             </div>
             <div class="faq-item reveal">
@@ -2347,7 +2420,7 @@
                     <span class="faq-plus">+</span>
                 </button>
                 <div class="faq-answer">
-                    <div class="faq-answer-inner">PDF resumen + 5 slides clave + audio de 35 minutos.</div>
+                    <div class="faq-answer-inner">Grabación + PDF con tu mapa de 5 áreas, la pieza hecha y el plan de 7 días.</div>
                 </div>
             </div>
             <div class="faq-item reveal">
@@ -2356,7 +2429,7 @@
                     <span class="faq-plus">+</span>
                 </button>
                 <div class="faq-answer">
-                    <div class="faq-answer-inner">En la primera sesión hacemos un autodiagnóstico rápido para identificar tu punto de palanca.</div>
+                    <div class="faq-answer-inner">Con el Diagnosticador de 5 Áreas, que tiene dos modos: «Estoy arrancando» devuelve un orden de aprendizaje y «Ya tengo algo en marcha» devuelve área prioritaria y factor limitante.</div>
                 </div>
             </div>
         </div>

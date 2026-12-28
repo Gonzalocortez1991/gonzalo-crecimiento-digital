@@ -7,7 +7,7 @@ const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const SRC_DIR = join(ROOT, 'docs', 'pdf-src');
 const OUT_DIR = join(ROOT, 'site', 'assets');
 // Guías de productos digitales: uso interno, se suben a mano a la tienda.
-const OUT_GUIAS = join(ROOT, '_private', 'activos', 'guias');
+const OUT_GUIAS = join(ROOT, '_private', 'activos', '03-guias');
 
 const WA = '5491161677122';
 const AVATAR_SRC = join(ROOT, 'site', 'activos', 'Foto Perfil Circulo.png');
@@ -250,7 +250,7 @@ const docs = [
   <div class="steps">
     ${step(1, 'Descomprimí el ZIP', 'Guardá la carpeta en tu compu. No abras los archivos desde adentro del ZIP.')}
     ${step(2, 'Abrí index.html', 'Es el menú: desde ahí llegás a la guía, al PDF y a los tres bonuses.')}
-    ${step(3, 'Recorré los módulos en orden', 'Marketing, IA, Crecimiento, Finanzas y Cripto. Ese orden no es capricho: cada uno apoya al siguiente.')}
+    ${step(3, 'Recorré los módulos en orden', 'Marketing, IA, Crecimiento y Finanzas, en ese orden. Cripto es opcional y lo abrís recién si aplica a tu negocio.')}
   </div>
   <a class="wa" href="${waLink('Hola Gonzalo, compré Las 5 Áreas y tengo una duda.')}"><strong>Soporte por WhatsApp</strong>https://wa.me/${WA}</a>
 
@@ -266,7 +266,7 @@ const docs = [
   <ul>
     <li>Empezá por Marketing aunque ya vendas: ahí se define todo lo demás.</li>
     <li>IA después: sirve para producir más rápido lo que ya sabés que funciona.</li>
-    <li>Crecimiento, Finanzas y Cripto al final, en ese orden.</li>
+    <li>Crecimiento y Finanzas al final, en ese orden. Cripto es opcional: solo si ya tenés excedente y finanzas ordenadas.</li>
     <li>Si te trabás, repetí el módulo 1 antes de saltar al siguiente.</li>
   </ul>
 
@@ -278,8 +278,8 @@ const docs = [
     file: 'SESION-BASE',
     html: doc({
       title: 'Tu Sesión Base 1 a 1',
-      lead: 'Compraste una hora de trabajo conmigo. Esto es lo que sigue, en orden.',
-      meta: [['Duración', '60 minutos'], ['Modalidad', 'Videollamada'], ['Incluye', 'Grabación + resumen']],
+      lead: 'Una hora para diagnosticar tus 5 áreas y dejar una pieza lista. Esto es lo que sigue.',
+      meta: [['Duración', '60 minutos'], ['Modalidad', 'Videollamada'], ['Incluye', 'Mapa + pieza + plan 7 días']],
       body: `
   <div class="tag">// Paso a paso</div>
   <div class="steps">
@@ -291,10 +291,10 @@ const docs = [
 
   <div class="tag">// Qué te llevás</div>
   <div class="cols">
-    <div class="card"><h3>Grabación</h3><p>La sesión queda grabada y te la envío para que la revises cuando quieras.</p></div>
-    <div class="card"><h3>PDF resumen</h3><p>El plan concreto que definimos, escrito, con prioridades y próximos pasos.</p></div>
-    <div class="card"><h3>Audio de 35 min</h3><p>Un resumen para escuchar mientras hacés otra cosa.</p></div>
-    <div class="card"><h3>Orden de las 5 áreas</h3><p>Marketing, IA, crecimiento, finanzas y cripto, en el orden que te conviene a vos.</p></div>
+    <div class="card"><h3>Mapa de las 5 áreas</h3><p>Completamos juntos el Diagnosticador y sale tu área prioritaria y el primer paso.</p></div>
+    <div class="card"><h3>Una pieza terminada</h3><p>Aplicamos ese primer paso en vivo: avatar, embudo, pricing o CRM, según tu caso.</p></div>
+    <div class="card"><h3>Plan de 7 días</h3><p>Una tarea concreta por día para salir a ejecutar.</p></div>
+    <div class="card"><h3>Grabación + resumen</h3><p>La sesión queda grabada y te envío el PDF con tu mapa y tu plan.</p></div>
   </div>
 
   <div class="tag">// Cómo funciona</div>
@@ -339,60 +339,33 @@ const docs = [
     }),
   },
   {
-    file: 'DIAGNOSTICO-FACTOR-LIMITANTE',
-    html: doc({
-      title: 'Tu Diagnóstico de Factor Limitante',
-      lead: 'Una sesión para encontrar el único cuello de botella que frena tu crecimiento. Esto es lo que sigue.',
-      meta: [['Duración', '60 a 90 minutos'], ['Modalidad', 'Videollamada'], ['Incluye', 'Plan de 30 días']],
-      body: `
-  <div class="tag">// Paso a paso</div>
-  <div class="steps">
-    ${step(1, 'Escribime por WhatsApp', 'Con el link de abajo coordinamos día y hora. Respondo en menos de 24 horas hábiles.')}
-    ${step(2, 'Completá el formulario previo', 'Te lo envío yo. Son 10 minutos y me permite llegar con el diagnóstico medio armado.')}
-    ${step(3, 'Hacemos la sesión', 'Repasamos tus números, aislamos el factor limitante y definimos el plan de 30 días.')}
-  </div>
-  <a class="wa" href="${waLink('Hola Gonzalo, compré el Diagnóstico de Factor Limitante. Quiero coordinar la sesión y recibir el formulario previo.')}"><strong>Agendar por WhatsApp</strong>https://wa.me/${WA}</a>
-
-  <div class="tag">// Qué te llevás</div>
-  <div class="cols">
-    <div class="card"><h3>Tu factor limitante</h3><p>El único punto que, si lo destrabás, mueve todo lo demás. No diez problemas: uno.</p></div>
-    <div class="card"><h3>Plan de 30 días</h3><p>Qué hacer semana por semana, con prioridad y criterio de corte.</p></div>
-    <div class="card"><h3>Mapa de las 5 áreas</h3><p>Dónde estás fuerte, dónde estás flojo y qué no tocar todavía.</p></div>
-    <div class="card"><h3>Grabación</h3><p>La sesión completa, para volver a escucharla cuando la ejecutes.</p></div>
-  </div>
-
-  <div class="tag">// Importante</div>
-  <div class="note"><strong>Garantía:</strong> si al terminar la sesión sentís que no encontraste tu factor limitante, te devuelvo el 100%.<br><strong>Cupos:</strong> hago 4 diagnósticos por semana para poder prepararlos bien.<br><strong>Reprogramación:</strong> avisando con 24 horas de anticipación.</div>`,
-    }),
-  },
-  {
     file: 'MENTORIA-5-PILARES',
     html: doc({
       title: 'Tu Mentoría 5 Pilares',
-      lead: '7 sesiones, 30 días de soporte y un roadmap de 90 días. Esto es lo que sigue.',
-      meta: [['Sesiones', '7 × 60 minutos'], ['Soporte', '30 días'], ['Roadmap', '90 días']],
+      lead: '7 sesiones, 13 horas, 30 días de soporte y un roadmap de 90 días. Para quien arranca y para quien ya tiene algo en marcha. Esto es lo que sigue.',
+      meta: [['Sesiones', '1 h + 6 × 2 h = 13 h'], ['Soporte', '30 días'], ['Roadmap', '90 días']],
       body: `
   <div class="tag">// Paso a paso</div>
   <div class="steps">
     ${step(1, 'Coordiná la primera sesión', 'Escribime por WhatsApp con el link de abajo. Respondo en menos de 24 horas hábiles.')}
-    ${step(2, 'Arrancamos por diagnóstico', 'En la sesión 1 hacemos el mapa completo: dónde estás, qué te traba y cuál es el orden.')}
+    ${step(2, 'Arrancamos por diagnóstico', 'Usamos el Diagnosticador de 5 Áreas en el modo que corresponda: ruta de aprendizaje si arrancás, prioridad y factor limitante si ya operás.')}
     ${step(3, 'Ejecutás con acompañamiento', 'Cada sesión cierra con tareas. El soporte por WhatsApp es para destrabar la ejecución, no para charlar.')}
   </div>
   <a class="wa" href="${waLink('Hola Gonzalo, compré la Mentoría 5 Pilares. Quiero coordinar la primera sesión.')}"><strong>Agendar por WhatsApp</strong>https://wa.me/${WA}</a>
 
   <div class="tag">// Las 7 sesiones</div>
   <ul>
-    <li><strong>01 · Diagnóstico y orden</strong> — mapa de las 5 áreas, prioridades y qué no tocar.</li>
-    <li><strong>02 · Oferta y precio</strong> — qué vendés, a quién y a cuánto.</li>
-    <li><strong>03 · Adquisición</strong> — contenido, pauta y prospección con un solo sistema.</li>
-    <li><strong>04 · IA aplicada</strong> — automatizar lo repetible sin perder criterio.</li>
-    <li><strong>05 · Finanzas</strong> — números claros, margen y reinversión.</li>
-    <li><strong>06 · Cripto y capital</strong> — qué hacer con el excedente, sin apostar el negocio.</li>
-    <li><strong>07 · Cierre y roadmap</strong> — revisión, quick wins y prioridades 30-60-90 días.</li>
+    <li><strong>01 · Diagnóstico adaptado</strong> — 60 min con el Diagnosticador de 5 Áreas.</li>
+    <li><strong>02 · Marketing: Atraer</strong> — embudo, avatar, contenido y copy. 120 min.</li>
+    <li><strong>03 · IA: Acelerar</strong> — stack, automatizaciones, producción e IA agéntica con OpenCode. 120 min.</li>
+    <li><strong>04 · Crecimiento: Adquisición</strong> — métricas, pauta y prospección. 120 min.</li>
+    <li><strong>05 · Finanzas: Ordenar</strong> — precio, margen, cobros y reinversión. 120 min.</li>
+    <li><strong>06 · Cripto y capital: Optimizar</strong> — el excedente sin apostar el negocio. 120 min.</li>
+    <li><strong>07 · Cierre + Roadmap 90 días</strong> — quick wins y prioridades 30-60-90. 120 min.</li>
   </ul>
 
   <div class="tag">// Cómo funciona</div>
-  <div class="note"><strong>Frecuencia:</strong> una sesión por semana, para que puedas ejecutar entre medio.<br><strong>Soporte:</strong> 30 días por WhatsApp, de lunes a viernes.<br><strong>Reprogramación:</strong> avisando con 24 horas de anticipación.<br><strong>Material:</strong> todas las sesiones quedan grabadas y con resumen escrito.</div>`,
+  <div class="note"><strong>Frecuencia:</strong> una sesión por semana. La primera dura 1 hora y las otras seis, 2 horas.<br><strong>Soporte:</strong> 30 días por WhatsApp, de lunes a viernes.<br><strong>Si después pasás a la Mentoría 5 Pilares:</strong> la Sesión 0 no se repite y tus $24 se descuentan del total.<br><strong>Reprogramación:</strong> avisando con 24 horas de anticipación.<br><strong>Material:</strong> todas las sesiones quedan grabadas y con resumen escrito.</div>`,
     }),
   },
 ];
@@ -428,7 +401,7 @@ try {
       margin: { top: 0, right: 0, bottom: 0, left: 0 },
     });
     await page.close();
-    console.log('PDF: ' + (d.out === 'guias' ? '_private/activos/guias/' : 'site/assets/') + d.file + '.pdf');
+    console.log('PDF: ' + (d.out === 'guias' ? '_private/activos/03-guias/' : 'site/assets/') + d.file + '.pdf');
   }
 } finally {
   await browser.close();
